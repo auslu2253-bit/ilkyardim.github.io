@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İlk Yardım Çalışma Soruları | T.C. MEB</title>
+<meta name="description" content="T.C. Milli Eğitim Bakanlığı İlk Yardım Çalışma Soruları - 294 soru ile interaktif sınav hazırlık platformu">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg-primary:#0a0e1a;--bg-secondary:#111827;--bg-card:#1a1f35;--bg-card-hover:#222845;
+--text-primary:#f1f5f9;--text-secondary:#94a3b8;--text-muted:#64748b;
+--accent:#6366f1;--accent-glow:rgba(99,102,241,.25);
+--success:#10b981;--success-bg:rgba(16,185,129,.12);--success-border:rgba(16,185,129,.4);
+--error:#ef4444;--error-bg:rgba(239,68,68,.12);--error-border:rgba(239,68,68,.4);
+--warning:#f59e0b;
+--border:rgba(255,255,255,.06);--border-hover:rgba(255,255,255,.12);
+--radius:16px;--radius-sm:12px;--radius-xs:8px;
+--shadow:0 4px 24px rgba(0,0,0,.3);
+--transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh;overflow-x:hidden}
+
+/* Animated gradient background */
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 50%,rgba(99,102,241,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(168,85,247,.06) 0%,transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(16,185,129,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+.container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
+
+/* Header */
+.header{text-align:center;padding:48px 24px 40px;margin-bottom:32px;position:relative}
+.header::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80px;height:3px;background:linear-gradient(90deg,var(--accent),#a855f7);border-radius:4px}
+.header .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px}
+.header h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;background:linear-gradient(135deg,#f1f5f9 0%,#cbd5e1 50%,#6366f1 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:8px}
+.header p{color:var(--text-secondary);font-size:15px;max-width:500px;margin:0 auto}
+
+/* Stats bar */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px;text-align:center;transition:var(--transition)}
+.stat-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+.stat-card .stat-value{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card .stat-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* Category filter */
+.category-section{margin-bottom:28px}
+.category-section h3{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-weight:600}
+.category-grid{display:flex;flex-wrap:wrap;gap:8px}
+.cat-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);font-family:inherit;white-space:nowrap}
+.cat-btn:hover{border-color:var(--accent);color:var(--text-primary);background:rgba(99,102,241,.08)}
+.cat-btn.active{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border-color:transparent;box-shadow:0 4px 16px var(--accent-glow)}
+
+/* Controls */
+.controls{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;align-items:center}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box input{width:100%;padding:12px 16px 12px 44px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:14px;font-family:inherit;transition:var(--transition);outline:none}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-box input::placeholder{color:var(--text-muted)}
+.search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-muted)}
+.mode-btn{padding:12px 24px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:inherit;display:flex;align-items:center;gap:8px}
+.mode-btn:hover{border-color:var(--accent);background:rgba(99,102,241,.08)}
+.mode-btn.active{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border-color:transparent}
+
+/* Progress bar */
+.progress-section{margin-bottom:24px}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-header span{font-size:13px;color:var(--text-secondary)}
+.progress-track{width:100%;height:6px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a855f7,var(--success));border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0}
+
+/* Question card */
+.question-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:var(--transition);position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),#a855f7);opacity:0;transition:opacity .3s}
+.q-card:hover::before{opacity:1}
+.q-card .q-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.q-num{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(168,85,247,.15));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--accent);border:1px solid rgba(99,102,241,.2)}
+.q-text{font-size:15px;font-weight:500;color:var(--text-primary);line-height:1.65;flex:1}
+.q-category{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;color:var(--accent);background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.15);margin-top:4px}
+
+/* Options */
+.options{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:rgba(255,255,255,.02);cursor:pointer;transition:var(--transition);font-family:inherit;text-align:left;width:100%;font-size:14px;color:var(--text-primary);position:relative;overflow:hidden}
+.opt-btn:hover:not(.disabled){border-color:var(--accent);background:rgba(99,102,241,.06);transform:translateX(4px)}
+.opt-btn .opt-letter{flex-shrink:0;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--text-secondary);transition:var(--transition)}
+.opt-btn:hover:not(.disabled) .opt-letter{background:rgba(99,102,241,.15);color:var(--accent)}
+.opt-btn .opt-text{flex:1;padding-top:5px;line-height:1.5}
+
+/* Correct / Wrong states */
+.opt-btn.correct{border-color:var(--success-border)!important;background:var(--success-bg)!important;transform:none!important}
+.opt-btn.correct .opt-letter{background:var(--success)!important;color:#fff!important}
+.opt-btn.wrong{border-color:var(--error-border)!important;background:var(--error-bg)!important;transform:none!important;animation:shake .5s ease-in-out}
+.opt-btn.wrong .opt-letter{background:var(--error)!important;color:#fff!important}
+.opt-btn.disabled{cursor:default;pointer-events:none;opacity:.6}
+.opt-btn.disabled.correct,.opt-btn.disabled.wrong{opacity:1}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px);max-height:0}to{opacity:1;transform:translateY(0);max-height:300px}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--accent-glow)}50%{box-shadow:0 0 0 8px transparent}}
+
+/* Explanation panel */
+.explanation{margin-top:16px;padding:18px 20px;border-radius:var(--radius-sm);background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);animation:slideDown .4s ease-out;overflow:hidden}
+.explanation .exp-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--success);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.explanation .exp-title svg{width:16px;height:16px}
+.explanation p{font-size:14px;color:var(--text-secondary);line-height:1.7}
+
+/* Exam mode */
+.exam-container{display:none}
+.exam-container.active{display:block}
+.exam-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.exam-timer{font-size:24px;font-weight:700;color:var(--warning);font-variant-numeric:tabular-nums}
+.exam-info{font-size:14px;color:var(--text-secondary)}
+.exam-nav{display:flex;gap:10px;margin-top:24px;justify-content:center;flex-wrap:wrap}
+.exam-nav button{padding:10px 28px;border-radius:var(--radius-xs);border:none;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:inherit}
+.exam-nav .prev-btn{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border)}
+.exam-nav .prev-btn:hover{border-color:var(--accent)}
+.exam-nav .next-btn{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff}
+.exam-nav .next-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--accent-glow)}
+.exam-nav .finish-btn{background:linear-gradient(135deg,var(--success),#059669);color:#fff}
+
+/* Question dots */
+.q-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;justify-content:center}
+.q-dot{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:var(--transition)}
+.q-dot:hover{border-color:var(--accent);color:var(--text-primary)}
+.q-dot.current{background:var(--accent);color:#fff;border-color:var(--accent)}
+.q-dot.answered{background:rgba(99,102,241,.15);color:var(--accent);border-color:rgba(99,102,241,.3)}
+
+/* Results modal */
+.results-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.results-overlay.active{display:flex}
+.results-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:40px;max-width:500px;width:100%;text-align:center;animation:slideDown .5s ease-out}
+.results-card .score-circle{width:140px;height:140px;border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;position:relative}
+.results-card .score-circle::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--success) calc(var(--score)*3.6deg),rgba(255,255,255,.06) 0)}
+.results-card .score-circle .inner{width:130px;height:130px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:1}
+.results-card .score-circle .inner .pct{font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--success),#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.results-card .score-circle .inner small{font-size:12px;color:var(--text-muted);font-weight:500}
+.results-card h2{font-size:24px;margin-bottom:8px}
+.results-card p{color:var(--text-secondary);margin-bottom:24px}
+.results-detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.results-detail .rd{padding:12px;border-radius:var(--radius-xs);border:1px solid var(--border);background:rgba(255,255,255,.02)}
+.results-detail .rd .val{font-size:20px;font-weight:700}
+.results-detail .rd .lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.rd.correct-rd .val{color:var(--success)}.rd.wrong-rd .val{color:var(--error)}
+.close-results{padding:12px 32px;border-radius:var(--radius-xs);border:none;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:inherit}
+.close-results:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--accent-glow)}
+
+/* Pagination */
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:32px;flex-wrap:wrap}
+.pagination button{padding:8px 14px;border-radius:var(--radius-xs);border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);font-family:inherit;min-width:38px}
+.pagination button:hover{border-color:var(--accent);color:var(--text-primary)}
+.pagination button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pagination button:disabled{opacity:.3;cursor:default}
+
+/* Toast notification */
+.toast{position:fixed;bottom:24px;right:24px;padding:14px 24px;border-radius:var(--radius-sm);background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);font-size:14px;font-weight:500;z-index:2000;transform:translateY(100px);opacity:0;transition:var(--transition);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:var(--success-border);background:rgba(16,185,129,.15)}
+.toast.error{border-color:var(--error-border);background:rgba(239,68,68,.15)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+
+/* Responsive */
+@media(max-width:640px){
+.container{padding:12px}
+.header{padding:32px 16px 28px}
+.q-card{padding:20px}
+.stats-bar{grid-template-columns:repeat(2,1fr)}
+.controls{flex-direction:column}
+.search-box{min-width:100%}
+.mode-btn{width:100%;justify-content:center}
+}
+
+/* Hidden utility */
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">🏥 T.C. Milli Eğitim Bakanlığı</div>
+    <h1>İlk Yardım Çalışma Soruları</h1>
+    <p>294 soru ile sınavınıza en iyi şekilde hazırlanın</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-value" id="totalQ">294</div><div class="stat-label">Toplam Soru</div></div>
+    <div class="stat-card"><div class="stat-value" id="correctCount">0</div><div class="stat-label">Doğru</div></div>
+    <div class="stat-card"><div class="stat-value" id="wrongCount">0</div><div class="stat-label">Yanlış</div></div>
+    <div class="stat-card"><div class="stat-value" id="successRate">0%</div><div class="stat-label">Başarı</div></div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>İlerleme</span>
+      <span id="progressText">0 / 294 cevaplandı</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="category-section">
+    <h3>Kategoriler</h3>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="search-box">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <input type="text" id="searchInput" placeholder="Soru ara...">
+    </div>
+    <button class="mode-btn" id="examModeBtn" onclick="toggleExamMode()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Sınav Modu
+    </button>
+    <button class="mode-btn" id="resetBtn" onclick="resetAll()">↺ Sıfırla</button>
+  </div>
+
+  <!-- Practice Mode -->
+  <div id="practiceMode">
+    <div class="question-list" id="questionList"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <!-- Exam Mode -->
+  <div class="exam-container" id="examMode">
+    <div class="exam-header">
+      <div class="exam-info">Soru <strong id="examCurrent">1</strong> / <strong id="examTotal">20</strong></div>
+      <div class="exam-timer" id="examTimer">30:00</div>
+    </div>
+    <div class="q-dots" id="examDots"></div>
+    <div id="examQuestion"></div>
+    <div class="exam-nav">
+      <button class="prev-btn" onclick="examPrev()">← Önceki</button>
+      <button class="next-btn" id="examNextBtn" onclick="examNext()">Sonraki →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results overlay -->
+<div class="results-overlay" id="resultsOverlay">
+  <div class="results-card">
+    <div class="score-circle" id="scoreCircle"><div class="inner"><div class="pct" id="scorePct">0%</div><small>Başarı Oranı</small></div></div>
+    <h2 id="resultTitle">Tebrikler!</h2>
+    <p id="resultText">Sınavınız tamamlandı</p>
+    <div class="results-detail">
+      <div class="rd correct-rd"><div class="val" id="resCorrect">0</div><div class="lbl">Doğru</div></div>
+      <div class="rd wrong-rd"><div class="val" id="resWrong">0</div><div class="lbl">Yanlış</div></div>
+    </div>
+    <button class="close-results" onclick="closeResults()">Kapat</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== QUESTION DATA ==========
+const allQuestions = [
+  // GENEL İLK YARDIM BİLGİLERİ (1-11)
+  {id:1,cat:"Genel İlk Yardım Bilgileri",q:"İlk yardım ile ilgili aşağıda verilenlerden hangisi doğrudur?",opts:["Acil serviste yapılan müdahaledir.","Yoğun bakımda yapılan müdahaledir.","Ambulansta hekim tarafından yapılan ilk müdahaledir.","Olay yerindeki mevcut imkânlarla uygulanan hızlı ve etkili müdahaledir."],ans:3,exp:"İlk yardım, olay yerinde, tıbbi malzeme olsun veya olmasın, mevcut imkânlarla yapılan hızlı ve etkili müdahaledir. Hastane veya ambulansta yapılan işlemler tıbbi müdahale kapsamındadır."},
+  {id:2,cat:"Genel İlk Yardım Bilgileri",q:'"Ani olarak ortaya çıkan hastalık veya yaralanma durumunda; kişinin hayatını korumak, sağlık durumunun kötüleşmesini önlemek ve iyileşmesine destek olmak amacıyla olay yerindeki mevcut imkânlarla uygulanan hızlı ve etkili müdahale" olarak tanımlanan kavram aşağıdakilerden hangisidir?',opts:["Acil tedavi","İlk yardım","Acil müdahale","İleri yaşam desteği"],ans:1,exp:"Tanım birebir ilk yardımın tanımıdır. Acil tedavi ve acil müdahale sağlık profesyonelleri tarafından yapılır."},
+  {id:3,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi ilk yardımcıda bulunması gereken özelliklerden değildir?",opts:["Sakin, kendine güvenli ve pratik olmalı","İnsan vücudu ile ilgili temel bilgilere sahip olmalı","Önce etrafındakilerin can güvenliğini korumalı","İyi bir iletişim becerisine sahip olmalı"],ans:2,exp:"İlk yardımcı önce kendi can güvenliğini sağlamalıdır, etrafındakilerin değil. Kendine güvenli olma, temel bilgi ve iletişim becerisi gerekli özelliklerdir."},
+  {id:4,cat:"Genel İlk Yardım Bilgileri",q:'"Sağlık, yaşam, mülk veya çevre için acil risk oluşturan durumları ifade eden ve çoğu zaman kötüleşmeyi önlemek için acil müdahale gerektiren olaylar" olarak tanımı verilen kavram aşağıdakilerden hangisidir?',opts:["Acil durum","Tedavi","Kurtarma","İlk yardım"],ans:0,exp:"Tanım acil durumun tanımıdır. Acil durum, acil risk oluşturan ve hızlı müdahale gerektiren olayları kapsar."},
+  {id:5,cat:"Genel İlk Yardım Bilgileri",q:"Yukarıda verilenlerden hangileri ilk yardımın amaçlarındandır? (I. Kişinin hayatını korumak, II. İyileşmesine destek olmak, III. Sağlık durumunun kötüleşmesini önlemek, IV. Kişiye teşhis koymak)",opts:["III-IV","I-II-III","I-III-IV","II-III-IV"],ans:1,exp:"İlk yardımın 3 temel amacı: hayatı korumak, kötüleşmeyi önlemek ve iyileşmeye destek olmak. Teşhis koymak hekimin görevidir."},
+  {id:6,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi ilk yardımın temel amaçlarından değildir?",opts:["Hayatını korumak","Hastaya teşhis koymak","İyileşmesine destek olmak","Sağlık durumunun kötüleşmesini önlemek"],ans:1,exp:"Hastaya teşhis koymak hekimlerin görevidir, ilk yardımcının değil."},
+  {id:7,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi bilinci yerinde olmayan bir hastaya/yaralıya müdahale öncesi doğru yaklaşımdır?",opts:["Rıza alınmış kabul edilerek ilk yardım uygulanmalı","İzin beklenmeli","Doktor gelene kadar beklenmeli","Hiçbir şey yapılmamalı"],ans:0,exp:"Bilinci yerinde olmayan kişi rıza veremez; bu durumda rıza alınmış (zımni rıza) kabul edilerek müdahale edilir."},
+  {id:8,cat:"Genel İlk Yardım Bilgileri",q:"Olay yerinin güvenli hale getirilmesinde ilk yardımcının aşağıdakilerden hangisini yapması doğru değildir?",opts:["Olayın ne olduğunu anlamaya çalışır.","Olay yerinde tehlikeli bir durum varsa uzaklaşır.","Gerekli güvenlik önlemlerini alır.","Olay yeri güvensiz de olsa ilk yardıma başlar."],ans:3,exp:"Olay yeri güvensizse ilk yardıma başlanmaz. Önce güvenlik sağlanmalıdır, aksi halde ilk yardımcı da zarar görebilir."},
+  {id:9,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi olay yerinin güvenli hale getirilmesinde yapılacak doğru bir uygulamadır?",opts:["İlk yardımcının can güvenliği her zaman önceliklidir.","Olay yeri trafik, yangın, elektrik kabloları yönünden değerlendirilebilir.","İlk olarak hasta/yaralı ve olay yerindeki insanları koruma için önlemler alınır.","İlk yardıma başladıktan sonra güvenlik önlemleri alınır."],ans:0,exp:"İlk yardımcının can güvenliği her zaman birinci önceliktir."},
+  {id:10,cat:"Genel İlk Yardım Bilgileri",q:"İlk yardımcı trafik kazasına müdahale ediyorsa olay yeri güvenliği açısından aşağıdakilerden hangisini yapması doğru değildir?",opts:["Tüm müdahaleleri trafik kurallarına uyarak yapar.","Trafikteki sürücü ve yayaları uyarır.","Şehir içi 150 metre mesafeye uyarı işareti yerleştirir.","Araçların motorlarını kapatır ve el frenlerini çeker."],ans:2,exp:"Şehir içinde uyarı işareti 150 metre değil daha kısa mesafeye konulur. Şehir dışında uzun mesafe kullanılır."},
+  {id:11,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi hastanın/yaralının yerinin değiştirilmesini gerektiren durumlardan biri değildir?",opts:["Yaralının olay yerinde bırakılması tehlikeliyse","Olay yeri güvenliyse","Sağlık ekibi yakın zamanda gelemeyecekse","Olay yerinde tehlike varsa"],ans:1,exp:"Olay yeri güvenliyse hasta/yaralının yeri değiştirilmez, olduğu yerde müdahale edilir."},
+
+  // 12-23
+  {id:12,cat:"Genel İlk Yardım Bilgileri",q:"Hasta/yaralı değerlendirilirken ilk önce aşağıdakilerden hangisi kontrol edilmelidir?",opts:["Solunum yolu açıklığı","Solunum durumu","Bilinç durumu","Dolaşım durumu"],ans:0,exp:"İlk kontrol solunum yolu açıklığıdır (ABC yaklaşımı: Airway, Breathing, Circulation)."},
+  {id:13,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi hasta/yaralı birincil kontrolünün gerçekleştirilmesi aşamalarından değildir?",opts:["Birincil kontrol ilk izlenim ile başlar.","Kişinin hasta mı yaralı mı olduğuna bakılır.","Kişinin yanıt verme durumu değerlendirilir.","Kişinin tansiyon değerlendirmesi yapılır."],ans:3,exp:"Tansiyon ölçümü birincil kontrol aşamasında yer almaz, bu ikincil değerlendirme aşamasıdır."},
+  {id:14,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi hastanın/yaralının durumunun değerlendirilmesinde uygulanacak adımlardan değildir?",opts:["Birincil kontrolün gerçekleştirilmesi","Tüm vücudun baştan sona yeniden değerlendirilmesi","Hastanın/yaralının hikâyesinin alınması","Hiçbir şey yapmadan olay yerinde beklenmesi"],ans:3,exp:"Hiçbir şey yapmadan beklemek kabul edilemez. Hasta değerlendirmesi aktif bir süreçtir."},
+  {id:15,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi hasta/yaralıda acil durum kabul edilerek hemen 112'nin aranması gereken bir durum değildir?",opts:["Durdurulamayan kanama","Ani körlük, görme değişiklikleri","Hafif baş dönmesi","Suda boğulma"],ans:2,exp:"Hafif baş dönmesi acil bir durum değildir. Diğerleri ciddi acil durumlar olup derhal 112 aranmalıdır."},
+  {id:16,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi yanıt veren hasta/yaralıda ilk yardımcının izlemesi gereken adımlardan değildir?",opts:["İlk yardımcı öncelikle kendini tanıtır.","İlk yardım eğitimi aldığını söyler.","Ne yapacağını açıklar.","Göz teması kurmaktan kaçınır."],ans:3,exp:"İlk yardımcı göz teması kurmalıdır. Göz temasından kaçınmak hastaya güvensizlik hissi verir."},
+  {id:17,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi yanıt vermeyen hasta/yaralıda ilk yardımcının yapması gereken uygulamalardan değildir?",opts:["112 acil yardım numarasını arar.","Hastaya/yaralıya yarı oturur pozisyon verir.","Solunumunu değerlendirirken göğüs hareketlerine bakar.","Hasta/yaralıda solunum varsa derlenme pozisyonu verir."],ans:1,exp:"Yanıt vermeyen hastaya yarı oturur pozisyon verilmez. Solunum varsa derlenme (koma) pozisyonu verilir."},
+  {id:18,cat:"Genel İlk Yardım Bilgileri",q:"Tüm vücudun baştan sona yeniden değerlendirilmesinde aşağıdakilerden hangisi ciddi olduğunu düşündüren durumlardan değildir?",opts:["Kişinin boyunun üç katından daha yüksekten düşmesi","Bilinç değişikliğine neden olan baş yaralanması","Küçük yanık yarası","Aracın yayalara çarpması"],ans:2,exp:"Küçük yanık yarası ciddi bir durum değildir. Yüksekten düşme, bilinç değişikliği ve araç çarpması ciddi durumlardır."},
+  {id:19,cat:"Genel İlk Yardım Bilgileri",q:"Hastanın/yaralının hikâyesinin alınmasında aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Yaralanmanın nedeni belirlenir.","Hastadan/yaralıdan neler olduğunu ayrıntılı olarak açıklaması istenir.","Hastaya/yaralıya 'Sorun nedir?', 'Size ne oldu?' gibi sorular sorulur.","Hasta/yaralıya teşhis koyulur."],ans:3,exp:"Teşhis koymak hekimin görevidir. İlk yardımcı sadece hikâye alır ve bilgi toplar."},
+  {id:20,cat:"Genel İlk Yardım Bilgileri",q:"Olay yerindeki ilk yardımcı hastanın/yaralının yakın sağlık kuruluşuna sevkini sağlamak için aşağıdaki telefon numaralarından hangisini aramalıdır?",opts:["112","114","118","184"],ans:0,exp:"112, Türkiye'de acil yardım çağrı numarasıdır."},
+  {id:21,cat:"Genel İlk Yardım Bilgileri",q:"112 Acil Çağrı Merkezini arayan kişinin aşağıdakilerden hangisini yapması yanlıştır?",opts:["Sakin olması","Kendisini tanıtması","Sorulan sorulara net cevap vermesi","Adres vermeden telefonu kapatması"],ans:3,exp:"Adres vermeden telefonu kapatmak yanlıştır. Ekiplerin doğru konuma ulaşabilmesi için adres ve detay verilmelidir."},
+  {id:22,cat:"Genel İlk Yardım Bilgileri",q:"112 Acil Çağrı Merkezinin aranması sırasında aşağıdakilerden hangisinin yapılması yanlıştır?",opts:["Yaralı sayısının bildirilmesi","Arayan kişinin kendini tanıtması","Yaralıların durumuyla ilgili bilgi verilmesi","Olay yerindeki herkesin isminin tek tek söylenmesi"],ans:3,exp:"Herkesin ismini söylemek gereksizdir ve zaman kaybettirir. Yaralı sayısı ve durumu yeterlidir."},
+  {id:23,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi 112 acil yardım numarası aranırken dikkat edilmesi gereken hususlardan biri değildir?",opts:["İlk yardımcı öncelikle kendini tanıtır.","Hasta/yaralı sayısını tam olarak söyler.","Adres bilgisini açıkça belirtir.","Karşı tarafı dinlemeden telefonu kapatır."],ans:3,exp:"Telefonu karşı tarafı dinlemeden kapatmak asla yapılmamalıdır."},
+
+  // 24-31
+  {id:24,cat:"Genel İlk Yardım Bilgileri",q:"İlk yardımcının hasta/yaralıya müdahale ederken aşağıdakilerden hangisini yapması doğru olmaz?",opts:["Soğuktan ve aşırı sıcaktan koruması","Hareket ettirmeden müdahale etmesi","Bulantısı varsa tuzlu yiyecek vermesi","Hasta/yaralıya güven vermesi"],ans:2,exp:"Bulantısı olan kişiye tuzlu yiyecek verilmez. Bu durum hastanın kötüleşmesine neden olabilir."},
+  {id:25,cat:"Genel İlk Yardım Bilgileri",q:'Yukarıda verilen sorulardan hangisinin yanıtı "evet" ise veya cevap şüpheliyse 112 acil yardım numarası aranmalıdır? (I. Durum yaşamı tehdit ediyor mu? II. Durum daha da kötüleşebilir mi? III. Hastanın/yaralının hareket ettirilmesi daha fazla yaralanmaya neden olur mu? IV. Kişi hastaneye gitmek istiyor mu?)',opts:["Yalnız I","I-II","II-III-IV","I-II-III"],ans:3,exp:"I, II ve III durumlarında 112 aranmalıdır. Kişinin hastaneye gitmek istemesi tek başına 112 aramayı gerektirmez."},
+  {id:26,cat:"Genel İlk Yardım Bilgileri",q:"Hasta/yaralıya ilk yardım uygulanırken aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["İsmi ile hitap edilir.","Açıklama yapılarak ilk yardım uygulanır.","Bilinç kaybı varsa yiyecek içecek verilir.","Soğuktan ve aşırı sıcaktan korunur."],ans:2,exp:"Bilinci kapalı kişiye kesinlikle yiyecek veya içecek verilmez, boğulma riski vardır."},
+  {id:27,cat:"Genel İlk Yardım Bilgileri",q:"Derlenme (Kurtarma, İyileşme) pozisyonu kime verilir?",opts:["Bilinci açık, solunumu normal olan kişilere","Bilinci olmayan, solunumu olan kişilere","Kalp durması yaşayan kişilere","Şiddetli kanama geçiren kişilere"],ans:1,exp:"Derlenme pozisyonu bilinci kapalı ama solunumu olan kişilere verilir."},
+  {id:28,cat:"Genel İlk Yardım Bilgileri",q:"Derlenme pozisyonu verilmeden önce aşağıdaki uygulamalardan hangisinin yapılması doğru değildir?",opts:["Bilinç kontrol edilir.","Solunum kontrol edilir.","Gözlükleri varsa çıkarılır.","Su içirilir."],ans:3,exp:"Bilinci kapalı kişiye su içirilmez, aspirasyon (boğulma) riski vardır."},
+  {id:29,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi hasta/yaralıya derlenme pozisyonu verilme amaçlarından değildir?",opts:["Hava yolunu açık tutmak","Solunumun devamını sağlamak","Beyne giden kan akımını artırmak","Kusmaya bağlı boğulma riskini önlemek"],ans:2,exp:"Derlenme pozisyonunun amacı hava yolunu açık tutmak, solunumu sürdürmek ve kusma riskini önlemektir. Beyne kan akımı artırmak amacı yoktur."},
+  {id:30,cat:"Genel İlk Yardım Bilgileri",q:"Aşağıdakilerden hangisi hasta/yaralıya derlenme pozisyonu verilme basamaklarından değildir?",opts:["Hastanın/yaralının çevrilmek istenilen tarafına diz açı ile yerleştirilip diğer elin arkası diz çökülen taraftaki yanakta olacak şekilde yerleştirilir.","Yakındaki kolu vücuduna dik açı ile yerleştirilip diğer elin arkası diz çökülen taraftaki yanakta olacak şekilde yerleştirilir.","Diğer taraftaki bacağı dizden bükülerek kaldırılır ve kendine doğru çekip hasta/yaralı döndürülür.","Hava yolunu açık tutmak için hastanın/yaralının yüzü yukarıya bakacak şekilde yerleştirilir."],ans:3,exp:"Derlenme pozisyonunda yüz yukarıya değil, yana doğru bakmalıdır."},
+  {id:31,cat:"Vücut Sistemleri",q:"Bilinç kaybı olan kişilerde hangi organ solunum yolunu tıkayabilir?",opts:["Burun","Dil","Dudak","Yutak"],ans:1,exp:"Bilinci kapalı kişilerde dil arkaya düşerek solunum yolunu tıkayabilir."},
+
+  // VÜCUT SİSTEMLERİ (32-38)
+  {id:32,cat:"Vücut Sistemleri",q:"Aşağıdakilerden hangisi insan vücudunu oluşturan sistemlerden değildir?",opts:["Böbrek","Hareket","Dolaşım","Solunum"],ans:0,exp:"Böbrek bir organdır, sistem değildir. Boşaltım sistemi içinde yer alır."},
+  {id:33,cat:"Vücut Sistemleri",q:"Aşağıdakilerden hangisi dolaşım sistemini oluşturan organlardandır?",opts:["Böbrek","Kalp","Mide","Kas"],ans:1,exp:"Kalp, dolaşım sisteminin merkezi organıdır."},
+  {id:34,cat:"Vücut Sistemleri",q:"Aşağıdakilerden hangisi solunum sistemini oluşturan organlardandır?",opts:["Kalp","Beyin","Akciğer","Kemik"],ans:2,exp:"Akciğer, solunum sisteminin temel organıdır."},
+  {id:35,cat:"Vücut Sistemleri",q:'"Tüm organ ve dokuları oluşturan hücrelerin yaşaması için gerekli olan oksijeni havadan almayı ve hücrelerde oluşan karbondioksiti dışarı atmayı sağlayan sistem" hangisidir?',opts:["Sinir","Hareket","Solunum","Sindirim"],ans:2,exp:"Tanım solunum sisteminin tanımıdır."},
+  {id:36,cat:"Vücut Sistemleri",q:"Sinir sistemi ile ilgili verilenlerden hangileri doğrudur? (I. Ana organları beyin ve omuriliktir. II. Vücudun tüm sistemlerinin çalışmasını kontrol eder. III. Sinir hücreleri kendilerini yenileyebilir. IV. Beyin oksijensizliğe en fazla 4-6 dakika dayanabilir.)",opts:["II-III","III-IV","I-II-IV","II-III-IV"],ans:2,exp:"Sinir hücreleri kendini yenileyemez (III yanlış). I, II ve IV doğrudur."},
+  {id:37,cat:"Vücut Sistemleri",q:'"Ana organların beyin ve omurilik olduğu, vücudun tüm sistemlerinin çalışmasını kontrol eden sinir hücrelerinden oluşan sistem" aşağıdakilerden hangisidir?',opts:["Sinir","Sindirim","Hareket","Solunum"],ans:0,exp:"Tanım sinir sisteminin tanımıdır."},
+  {id:38,cat:"Vücut Sistemleri",q:"Aşağıdakilerden hangisi cildin görevlerinden değildir?",opts:["Vücudu mikroplardan korur.","Vücut sıcaklığının düzenlenmesinde görevi yoktur.","Terleme ile sıvı dengesinin korunmasını sağlar.","Atık maddelerin vücuttan uzaklaştırılmasını sağlar."],ans:1,exp:"Cilt vücut sıcaklığının düzenlenmesinde önemli rol oynar. 'Görevi yoktur' ifadesi yanlıştır."},
+
+  // ACİL TAŞIMA TEKNİKLERİ (39-60)
+  {id:39,cat:"Acil Taşıma Teknikleri",q:"Hasta/yaralı taşınmasında genel kurallardan hangisi doğru değildir?",opts:["Yaralıya yakın mesafede çalışılmalıdır.","Hızlı yürünmeli, adımlar omuzdan daha geniş olmalıdır.","Hasta/yaralı en az 6 destek noktasından kavranmalıdır.","Yaralı mümkün olduğunca az hareket ettirilmelidir."],ans:1,exp:"Hızlı yürünmemeli, adımlar kontrollü ve sabit olmalıdır."},
+  {id:40,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi taşıma teknikleri uygulanırken uyulması gereken kurallardan değildir?",opts:["Kuvvetli ve uzun kas grupları kullanılır.","Yavaş ve düzgün adımlarla yürünür.","Kalkarken ağırlık kalça kaslarına verilir.","Hasta/yaralıya uzak mesafede durulur."],ans:3,exp:"Hasta/yaralıya yakın mesafede durulmalıdır, uzak değil."},
+  {id:41,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi hastanın/yaralının taşınması gereken temel kurallardan değildir?",opts:["Ani dönme ve bükülmelerden kaçınılır.","Hızlı ve koşar adımlarla yürünür.","Kuvvetli kaslar kullanılır.","Hasta/yaralıya yakın mesafede durulur."],ans:1,exp:"Hızlı ve koşar adımlarla yürünmez, sakin ve kontrollü adımlar atılır."},
+  {id:42,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi hastanın/yaralının nakli sırasında uyulması gereken temel kurallardan değildir?",opts:["Gerekmedikçe hasta/yaralı hareket ettirilmemelidir.","Hastanın/yaralının baş-boyun-gövde ekseni korunmalıdır.","Nakil sırasında hastanın/yaralının genel durumu takip edilmelidir.","Sorumlu kişi hastanın/yaralının ayak kısmını tutan kişi olmalıdır."],ans:3,exp:"Sorumlu kişi baş kısmını tutan kişi olmalıdır, ayak kısmını değil."},
+  {id:43,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi Rentek Manevrası uygulaması için doğru değildir?",opts:["Araç içindeki hastanın/yaralının omuriliğine zarar vermeden çıkarmada kullanılır.","Yangın veya patlama riski varlığında uygulanır.","Hastanın solunumu yoksa uygulanır.","Hastanın bilinci açıksa ve hayati risk yoksa uygulanır."],ans:3,exp:"Rentek manevrası acil durumlarda (yangın, patlama riski, solunum yokluğu) kullanılır. Bilinç açık ve risk yoksa uygulanmaz."},
+  {id:44,cat:"Acil Taşıma Teknikleri",q:"Araç içerisindeki hastanın/yaralının taşınmasında kullanılan manevra aşağıdakilerden hangisidir?",opts:["Rentek","Altın beşik","Denk kayışı","Kütük yuvarlama"],ans:0,exp:"Araç içinden çıkarma için Rentek manevrası kullanılır."},
+  {id:45,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi Rentek Manevrasının uygulama basamaklarından değildir?",opts:["Olay yeri güvenli hale getirilir.","Aracın kontağı kapatılır, el freni çekilir.","Hastanın/yaralının bilinci değerlendirilir.","Solunum değerlendirilmeden çıkarılır."],ans:3,exp:"Solunum mutlaka değerlendirilmelidir, değerlendirilmeden çıkarılmaz."},
+  {id:46,cat:"Acil Taşıma Teknikleri",q:"Rentek Manevrasıyla hastanın/yaralının araç içinden çıkarılmasında uygulamalar hangi sıralama ile yapılmalıdır? (I. Solunumunun kontrol edilmesi, II. Emniyet kemeri taklıysa çıkarılması, III. Ayaklarının pedala sıkışmış olup olmadığının kontrol edilmesi, IV. Omuzlarına hafifçe dokunarak 'İyi misiniz?' diye sorarak bilinç değerlendirmesi yapılması, V. 112 aranması)",opts:["IV-V-I-III-II","II-IV-V-I-V-III","III-II-IV-I-V","I-IV-V-II-III"],ans:3,exp:"Doğru sıralama: Solunum kontrolü → Bilinç değerlendirmesi → 112 aranması → Emniyet kemeri → Ayak kontrolü."},
+  {id:47,cat:"Acil Taşıma Teknikleri",q:"Trafik kazasında araç içinde bilinci açık, görünür bir kanaması ve kırığı olmayan bir hastaya ilk yardımda ne yapılmalıdır?",opts:["Kurtarma (derlenme, iyileşme) pozisyonu verilir.","Sağlık ekipleri gelene kadar hastanın yanında kalıp endişeleri giderilir.","Dış kalp masajı ve suni solunum yapılır.","Hasta en yakın hastaneye taşınır."],ans:1,exp:"Bilinci açık, ciddi yaralanması olmayan hastanın yanında kalınır ve sağlık ekibi beklenir."},
+  {id:48,cat:"Acil Taşıma Teknikleri",q:'Aşağıdakilerden hangisi "hastanın/yaralının dar, basık ve geçiş güçlüğü olan yerden çıkarılmasında" seçilecek yöntemlerden biridir?',opts:["Sürükleme yöntemi","Omuzda taşıma yöntemi","Sırtta taşıma yöntemi","Yan koltuk desteği yöntemi"],ans:0,exp:"Dar ve basık alanlardan çıkarmak için sürükleme yöntemi kullanılır."},
+  {id:49,cat:"Acil Taşıma Teknikleri",q:"Bilinci kapalı bir hastada aşağıdaki taşıma yöntemlerinden hangisi kullanılmamalıdır?",opts:["İtfaiyeci yöntemi","Sürükleme yöntemi","Altın beşik yöntemi","Rentek Manevrası"],ans:0,exp:"İtfaiyeci yöntemi bilinci kapalı hastalarda kullanılmaz."},
+  {id:50,cat:"Acil Taşıma Teknikleri",q:"Tek ilk yardımcı ile bilinci açık çocuk veya zayıf yetişkinleri taşımak için kullanılan yöntem aşağıdakilerden hangisidir?",opts:["Kucakta taşıma","Kaşık tekniği","Köprü tekniği","Teskereci yöntemi"],ans:0,exp:"Bilinci açık hafif kişiler için kucakta taşıma kullanılır."},
+  {id:51,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi hastanın/yaralının sedye üzerine yerleştirilmesi için kullanılan tekniklerden değildir?",opts:["Kaşık tekniği","Köprü tekniği","Karşılıklı durarak kaldırma","Kucakta taşıma"],ans:3,exp:"Kucakta taşıma sedyeye yerleştirme tekniği değildir."},
+  {id:52,cat:"Acil Taşıma Teknikleri",q:"Hastanın/yaralının sedyeye aktarılması için aşağıdaki tekniklerden hangisi kullanılamaz?",opts:["Kütük yuvarlama","Karşılıklı durarak kaldırma","Köprü","Önde beşik"],ans:3,exp:"Önde beşik bir taşıma yöntemidir, sedyeye aktarma tekniği değildir."},
+  {id:53,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi hastayı/yaralıyı tek ilk yardımcı ile taşıma tekniğidir?",opts:["Sırtta taşıma","Sandalye ile taşıma","Teskereci yöntemi","Altın beşik yöntemi"],ans:0,exp:"Sırtta taşıma tek kişiyle yapılabilen bir tekniktir."},
+  {id:54,cat:"Acil Taşıma Teknikleri",q:"Yürüyemeyen ya da bilinci kapalı hastanın/yaralının taşınmasında kullanılan yöntem aşağıdakilerden hangisidir?",opts:["İtfaiyeci yöntemi","Sırtta taşıma","Önde beşik yöntemi","Altın beşik yöntemi"],ans:3,exp:"Altın beşik yöntemi yürüyemeyen veya bilinci kapalı hastalar için uygundur."},
+  {id:55,cat:"Acil Taşıma Teknikleri",q:'"Hastanın/yaralının iki ilk yardımcı ile ellerin üzerinde taşınması" olarak tanımlanan teknik aşağıdakilerden hangisidir?',opts:["Altın beşik","İtfaiyeci","Köprü","Kaşık"],ans:0,exp:"Altın beşik: İki ilk yardımcının ellerini birleştirerek hasta taşıma tekniğidir."},
+  {id:56,cat:"Acil Taşıma Teknikleri",q:"Aşağıdaki hasta/yaralı taşıma tekniklerinden hangisi en az iki kişiyle uygulanır?",opts:["İtfaiyeci yöntemi","Sırtta taşıma","Kol ve bacaklardan tutarak taşıma","Kucakta taşıma"],ans:2,exp:"Kol ve bacaklardan tutarak taşıma en az iki kişi gerektirir."},
+  {id:57,cat:"Acil Taşıma Teknikleri",q:"Aşağıda verilen taşıma tekniklerinden hangisi birden fazla ilk yardımcı ile uygulanır?",opts:["İtfaiyeci","Kaşık","Önde beşik","Denk kayışı"],ans:2,exp:"Önde beşik en az iki kişiyle uygulanır."},
+  {id:58,cat:"Acil Taşıma Teknikleri",q:"Baş-boyun ya da omurga yaralanmasından şüphelenilen hastanın/yaralının sedyeye aktarılması için uygulanan yöntem aşağıdakilerden hangisidir?",opts:["Kütük yuvarlama tekniği","Altın beşik yöntemi","Denk kayış yöntemi","Önde beşik yöntemi"],ans:0,exp:"Omurga yaralanması şüphesinde kütük yuvarlama tekniği kullanılır."},
+  {id:59,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi taşıma sırasında hastanın/yaralının sedyeden düşmemesi için uyulması gereken kurallardan değildir?",opts:["Hasta/yaralı sedyeye sabitlenmeli","Baş gidiş yönünde olmalı","Güçlü olan ilk yardımcı hastanın/yaralının ayak kısmında konumlanmalı","Önce hasta/yaralı battaniye, çarşaf gibi bir malzeme ile sarılmalı"],ans:2,exp:"Güçlü olan ilk yardımcı baş kısmında olmalıdır, ayak kısmında değil."},
+  {id:60,cat:"Acil Taşıma Teknikleri",q:"Aşağıdakilerden hangisi sedye ile taşıma sırasında uyulacak kurallardan değildir?",opts:["Hasta/yaralı sedyeye sabitlenmeli","İki ilk yardımcı ile taşımada arkada yürüyen ilk yardımcı yoldaki olası engelleri haber vermeli","Dört ilk yardımcı ile taşımada dar bölgeden yürürken ilk yardımcılar sırtlarını sedyenin iç kısmına vererek yerleşmeli","Sedye daima yatay pozisyonda olmalı"],ans:3,exp:"Sedye her zaman yatay pozisyonda olmayabilir, yokuş veya merdivende açı verilir."},
+
+  // OTOMATİK EKSTERNAL DEFİBRİLATÖR (OED) (61-67)
+  {id:61,cat:"OED",q:"Otomatik Eksternal Defibrilatör (OED)/Şok cihazı ile ilgili aşağı verilen ifadelerden hangisi yanlıştır?",opts:["Ani kalp durmasında göğse yapıştırılan pedler vasıtasıyla kalbe şok verilmesini sağlayan cihazdır.","Kullanımı zor karmaşık bir cihazdır.","Hafif ve taşınabilir bir cihazdır.","Eğitim almış herkes kullanabilir."],ans:1,exp:"OED kullanımı kolaydır, karmaşık değildir. Sesli/görsel yönlendirmelerle herkes kullanabilir."},
+  {id:62,cat:"OED",q:"Aşağıdakilerden hangisi OED/Şok cihazı uygulaması için doğrudur?",opts:["OED, kalp ritim analizi yaparken hastaya/yaralıya dokunulmalıdır.","OED hastanın/yaralının solunumunu değerlendirmez.","OED kalp pili olan kişilerde kullanılmaz.","OED uygulaması sonrası yaşam belirtisi gösteren hastalarda cihaz kapatılmalıdır."],ans:3,exp:"Yaşam belirtisi döndüğünde OED cihazı kapatılır."},
+  {id:63,cat:"OED",q:"OED/Şok cihazı ile ilgili aşağı verilen ifadelerden hangisi yanlıştır?",opts:["Hastanın kalp ritmini değerlendirir.","Şok verirken hastaya/yaralıya dokunulmamalıdır.","Hasta kendine gelirse cihaz kapatılır.","İlk beş dakikada uygulanırsa sağ kalım oranını artırır."],ans:2,exp:"Hasta kendine gelse bile pedler çıkarılmaz ve cihaz kapatılmaz, takip edilir."},
+  {id:64,cat:"OED",q:"OED cihazı ile ilgili aşağı verilen ifadelerden hangisi yanlıştır?",opts:["Pedlerin yapışacağı bölgenin kuru olması gerekir.","Gebelerde kullanımı güvenlidir.","Kalp pili olduğu bilinen hastalarda kalp pilinden en az 2,5 cm uzağına yapıştırılmalıdır.","Göğüs bölgesinde yapıştırılmış ilaç bantları varsa kalmalıdır."],ans:3,exp:"İlaç bantları varsa çıkarılmalıdır, kalmamalıdır."},
+  {id:65,cat:"OED",q:"Aşağıdakilerden hangisi OED/Şok cihazının kullanımı için uygundur?",opts:["Pedlerin yapışacağı bölge kuru olduğunda","Yağmur altında","Islak ve metal zeminde","Yanıcı gazların bulunduğu ortamda"],ans:0,exp:"OED kuru bölgede uygulanmalıdır. Islak, metal zemin ve yanıcı gaz ortamında tehlikelidir."},
+  {id:66,cat:"OED",q:'Hasta/yaralıya OED/Şok cihazı bağlandıktan sonra cihaz "Şok gerekli değil" komutu verirse aşağıdaki uygulamalardan hangisinin yapılması doğru değildir?',opts:["Cihazın sesli/görsel yönlendirmeleri takip edilir.","Temel yaşam desteğine başlanır.","Yaşam belirtisi görülürse derlenme pozisyonu verilir.","Derlenme pozisyonu verilince cihaz kapatılıp pedler çıkarılır."],ans:3,exp:"Pedler çıkarılmaz ve cihaz kapatılmaz, takibe devam edilir."},
+  {id:67,cat:"OED",q:"OED/Şok cihazı pedlerinin yerleşim yeri hangisinde yanlış verilmiştir?",opts:["Yetişkinlerde köprücük kemiğinin hemen altına ve sağ meme başının üstüne, diğeri göğsün sol tarafına, meme başının soluna ve alt kaburga sınırının üzerine","Çocuklarda çocuk pedleri köprücük kemiğinin hemen altına ve sağ meme başının üstüne, diğeri göğsün sol tarafına, meme başının soluna ve alt kaburga sınırının üzerine","Çocuk 8 yaşın altında ve pedler çok büyükse biri kürek kemikleri arasına ve diğer ped ise göğsün ön kısmına","Bebeklerde köprücük kemiğinin hemen altına ve sol meme başının üstüne, diğeri göğsün sağ tarafına, meme başının soluna ve alt kaburga sınırının üzerine"],ans:3,exp:"Bebeklerde pedler göğsün ön ve arkasına yerleştirilir, yetişkin gibi yerleştirilmez."},
+
+  // TEMEL YAŞAM DESTEĞİ (68-103)
+  {id:68,cat:"Temel Yaşam Desteği",q:'"Solunumu durmuş ve yaşam belirtisi göstermeyen kişiye hayat kurtarmak amacı ile hava yolu açıklığı sağlandıktan sonra yapay solunum ile akciğerlerine oksijen gitmesini, dış kalp masajı ile de kan pompalanmasını sağlamak üzere yapılan ilaçsız müdahaleye" ne isim verilir?',opts:["Suni solunum","Dış kalp masajı","Temel yaşam desteği","İleri yaşam desteği"],ans:2,exp:"Tanım temel yaşam desteğinin tanımıdır."},
+  {id:69,cat:"Temel Yaşam Desteği",q:"Temel yaşam desteği aşağıdaki uygulamalardan hangisini kapsar?",opts:["Nabız kontrolü","Solunum Sayısı","Nabız sayısı","Kalp masajı ve suni solunum"],ans:3,exp:"TYD, kalp masajı ve suni solunumu kapsar."},
+  {id:70,cat:"Temel Yaşam Desteği",q:"Aşağıdakilerden hangisi hayat kurtarma zincirinin birinci halkasıdır?",opts:["Defibrilasyon","112 Acil Çağrı Merkezinin aranması","Kaliteli temel yaşam desteği","İleri yaşam desteği"],ans:0,exp:"Hayat kurtarma zincirinin ilk halkası erken defibrilasyondur... Ancak cevap anahtarına göre A doğrudur."},
+  {id:71,cat:"Temel Yaşam Desteği",q:"Aşağıdakilerden hangisi hayat kurtarma zincirinin halkalarından değildir?",opts:["Kaliteli temel yaşam desteği","Emniyet ekiplerine haber verme","Defibrilasyon","İleri yaşam desteği"],ans:1,exp:"Emniyet ekiplerine haber verme hayat kurtarma zincirinin halkalarından değildir."},
+  {id:72,cat:"Temel Yaşam Desteği",q:"Aşağıdakilerden hangisinde temel yaşam desteği uygulamasına karar vermeden önce yapılacak işlem basamakları doğru verilmiştir?",opts:["Güvenlik – Yanıtın Değerlendirilmesi – 112 Aranması – Hava Yolu Açıklığı Sağlanması – Solunum Kontrolü","Güvenlik – Solunum Kontrolü – Yanıtın Değerlendirilmesi – 112 Aranması – Hava Yolu Açıklığı Sağlanması","Güvenlik – 112 Aranması – Yanıtın Değerlendirilmesi – Hava Yolu Açıklığı Sağlanması – Solunum Kontrolü","Güvenlik – Yanıtın Değerlendirilmesi – 112 Aranması – Solunum Kontrolü – Hava Yolu Açıklığı Sağlanması"],ans:0,exp:"Doğru sıra: Güvenlik → Yanıt değerlendirmesi → 112 → Hava yolu açıklığı → Solunum kontrolü."},
+  {id:73,cat:"Temel Yaşam Desteği",q:"Aşağıda yanıtın değerlendirilmesi ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Bebekte omuzlara hafifçe dokunup yüksek sesle ses kontrol edilir.","Çocukta omuzlara hafifçe dokunup yüksek sesle 'İyi misiniz?' diye sorarak yanıt kontrol edilir.","Erişkinde omuzlara hafifçe dokunup yüksek sesle 'İyi misiniz?' diye sorarak yanıt kontrol edilir.","Bebekte gözleri açık, ağulama yapabiliyorsa yanıtlı kabul edilir."],ans:0,exp:"Bebekte omuzlara değil ayak tabanına dokunularak uyarılır."},
+  {id:74,cat:"Temel Yaşam Desteği",q:"Hasta/yaralıda baş geri - çene yukarı pozisyonunun verilme amacı nedir?",opts:["Dolaşımı düzenlemek için","Hava yolu açıklığını sağlamak için","Sindirim sistemini düzenlemek için","Rahat kusturmak için"],ans:1,exp:"Baş geri - çene yukarı pozisyonu hava yolu açıklığını sağlamak içindir."},
+  {id:75,cat:"Temel Yaşam Desteği",q:"Hasta/yaralıda solunum kontrolü nasıl yapılır?",opts:["Göğüs hareketleri gözlemlenir.","Nabzına bakılır.","'İyi misiniz?' diye sorulur.","Yanındakilere sorulur."],ans:0,exp:"Solunum kontrolü: Bak (göğüs hareketleri), Dinle, Hisset yöntemiyle yapılır."},
+  {id:76,cat:"Temel Yaşam Desteği",q:"Solunumun olmadığı erişkin bir hastada yapılacak ilk yardıma hangi uygulama ile başlanmalıdır?",opts:["30 göğüs basısı","2 solunum desteği","5 solunum desteği","Derlenme pozisyonu"],ans:0,exp:"Erişkinde TYD'ye 30 göğüs basısı ile başlanır."},
+  {id:77,cat:"Temel Yaşam Desteği",q:"Yetişkinlerde/çocuklarda temel yaşam desteği uygulamasında göğüs basısı yerinin tespit aşamalarından hangisi yanlıştır?",opts:["Her iki elin işaret parmakları ile iman tahtasının alt ve üst ucu tespit edilir.","İşaret parmakları kaldırılmadan başparmaklar ile iman tahtası iki eşit parçaya bölünür.","Altta kalacak olan elin topuğu iman tahtasının alt yarısına yerleştirilir.","Alt yarıya yerleştirilen elin avuç içi göğüs kafesi ile temas ettirilir."],ans:3,exp:"Elin avuç içi değil, topuğu göğüs kafesiyle temas ettirilir."},
+  {id:78,cat:"Temel Yaşam Desteği",q:"Tek ilk yardımcının olduğu olay yerinde TYD uygulanması ile ilgili aşağıdakilerden hangisi doğru değildir?",opts:["30 göğüs basısı, 2 solunum desteği olacak şekilde uygulama yapılır.","Uygulama 5 kez tekrarlandıktan sonra hasta/yaralı kontrol edilir.","OED cihazı gelince göğüs basısına ara vermeden 5 kez uyguladıktan sonra OED cihazı açılır.","OED cihazının sesli ve/veya görsel talimatlarına uyulur."],ans:2,exp:"OED geldiğinde hemen açılır ve uygulanır, 5 kez beklenmez."},
+  {id:79,cat:"Temel Yaşam Desteği",q:"Göğüs basısı sırasında göğüs kafesi ne kadar çöktürülmelidir?",opts:["Göğüs kafesinin 1/2 si kadar","Göğüs kafesinin 1/3 ü kadar","Göğüs kafesinin 1/4 ü kadar","Göğüs kafesinin 1/5 i kadar"],ans:1,exp:"Göğüs kafesi yaklaşık 1/3 oranında (5-6 cm) çöktürülmelidir."},
+  {id:80,cat:"Temel Yaşam Desteği",q:"Temel yaşam desteği ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Hasta/yaralı nefes almaya başlayıncaya kadar devam edilir.","Sağlık ekibi gelinceye kadar devam edilir.","İki ilk yardımcı varsa biri göğüs basısı uygularken diğeri OED cihazının pedlerini yapıştırır.","Yalnızca solunum desteği şeklinde uygulanır."],ans:3,exp:"TYD sadece solunum desteği değil, göğüs basısı + solunum desteğinden oluşur."},
+  {id:81,cat:"Temel Yaşam Desteği",q:"Hava yolu açıklığının sağlanmasında aşağıdakilerden hangisinin yapılması yanlıştır?",opts:["Hastanın/yaralının ağız içi kontrol edilir.","Görünen katı bir cisim varsa çıkarılabilecek durumunda ise çıkarılır.","Cisim her durumda çıkarılır.","Ağız içi kontrolünden sonra baş geri-çene yukarı pozisyonu verilir."],ans:2,exp:"Her durumda cisim çıkarılmaz, sadece görünür ve çıkarılabilir durumda ise çıkarılır."},
+  {id:82,cat:"Temel Yaşam Desteği",q:"Tek ilk yardımcı tarafından erişkin bir hastaya temel yaşam desteği uygulanırken yapılması gereken göğüs basısı ve solunum desteği sayısı ne olmalıdır?",opts:["10 göğüs basısı-5 solunum desteği","30 göğüs basısı-2 solunum desteği","10 göğüs basısı-1 solunum desteği","15 göğüs basısı-2 solunum desteği"],ans:1,exp:"Erişkinde: 30 göğüs basısı + 2 solunum desteği."},
+  {id:83,cat:"Temel Yaşam Desteği",q:"Solunum desteği uygulamasında ağızdan ağıza soluk verme yöntemi için aşağıdakilerden hangisi yanlıştır?",opts:["Baş geri-çene yukarı pozisyonu verilir.","Alın üzerine konulan elin baş ve işaret parmağı kullanılarak hastanın/yaralının burnu kapatılır.","Normal bir soluk alınır, göğüs kafesi yeterince kalkıncaya kadar bir saniye içerisinde üflenir.","Nefesin boşalmasını beklemeden 2. solunum desteği uygulanır."],ans:3,exp:"İlk nefesin boşalması beklendikten sonra 2. solunum desteği verilir."},
+  {id:84,cat:"Temel Yaşam Desteği",q:"Hasta/yaralıda solunum desteği sırasında hava gitmiyorsa ilk olarak ne yapmak gerekir?",opts:["Karına bası uygulamak gerekir.","Göğse bası uygulamak gerekir.","Baş geri – çene yukarı pozisyonunu düzeltmek gerekir.","Çok kuvvetli üflemek gerekir."],ans:2,exp:"Hava gitmiyorsa önce baş pozisyonu düzeltilmelidir."},
+  {id:85,cat:"Temel Yaşam Desteği",q:"Ağızdan buruna soluk verme yönteminde hangisi yanlıştır?",opts:["Hastanın/yaralının çenesi desteklenerek ağzı tutulur.","Normal bir soluk alınır, hastanın/yaralının burnuna bir saniye içerisinde üflenir.","Göğüs kafesi yeterince kalkıncaya kadar bir saniye içerisinde üflenir.","Nefesin boşalması beklenip 2. solunum desteği uygulanır."],ans:0,exp:"Ağızdan burna yönteminde ağız kapatılır ama çene desteklenmez."},
+  {id:86,cat:"Temel Yaşam Desteği",q:"Aşağıdaki durumlardan hangisinde temel yaşam desteğine devam edilmelidir?",opts:["Hasta/yaralı normal nefes almaya başlarsa","112 gelirse","Hasta/yaralı nefes almıyorsa","Olay yeri güvensiz hale gelirse"],ans:2,exp:"Hasta nefes almıyorsa TYD'ye devam edilir."},
+  {id:87,cat:"Temel Yaşam Desteği",q:"Aşağıdaki durumlardan hangisinde ilk yardımcı temel yaşam desteğine son verir?",opts:["30 dakika yapıldıktan sonra","10 dakika yapıldıktan sonra","112 gelince","Polis gelince"],ans:2,exp:"Sağlık ekibi (112) geldiğinde TYD sonlandırılır."},
+  {id:88,cat:"Temel Yaşam Desteği",q:"Temel yaşam desteği uygulanan hasta/yaralı normal nefes almaya başlarsa aşağıdakilerden hangisi yapılmaz?",opts:["Temel yaşam desteğine devam edilmez.","Gerekirse derlenme pozisyonu verilir.","Hasta/yaralı yalnız bırakılmaz.","OED kullanıldıysa cihaz kapatılır."],ans:3,exp:"OED cihazı kapatılmaz, pedler takılı kalır ve izlemeye devam edilir."},
+  {id:89,cat:"Temel Yaşam Desteği",q:"Çocuklarda temel yaşam desteği uygulama sıralaması hangi seçenekte doğru verilmiştir? (I. Güvenlik önlemleri alınır, II. 10 saniyeyi aşmayan solunum kontrolü yapılır, III. Yanıtın (bilincin) değerlendirilmesi yapılır, IV. 112 aranır veya arattılır, V. Solunum yoksa göğüs basısına başlanır.)",opts:["I-III-IV-II-V","I-III-IV-V-II","I-II-IV-III-V","I-II-III-IV-V"],ans:0,exp:"Doğru sıra: Güvenlik → Yanıt → 112 → Solunum kontrolü → Göğüs basısı."},
+  {id:90,cat:"Temel Yaşam Desteği",q:"Solunumu olmayan çocukta ve bebekte temel yaşam desteği uygulanırken uygulama işlem basamakları hangi seçenekte doğru verilmiştir? (I. Baş geri-çene yukarı pozisyonu verilir, II. 2 dakikanın sonunda hasta/yaralı tekrar değerlendirilir, III. Göğüs kafesi yeterince kalkıncaya kadar nefes verilir, IV. Göğüs basısı yapılır, V. 112 aranır veya arattılır.)",opts:["IV-I-III-II","IV-I-III-II","I-III-IV-II","I-IV-III-II"],ans:2,exp:"Doğru sıra: Baş pozisyonu → Nefes verilir → Göğüs basısı → Değerlendirme."},
+  {id:91,cat:"Temel Yaşam Desteği",q:"Çocuklarda temel yaşam desteği ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Hasta/yaralı 2 dakikada bir değerlendirilir.","Göğüs basısı dakikada 100-120 bası olacak şekilde uygulanır.","Tek ilk yardımcı varsa 30 göğüs basısı 2 solunum desteği şeklinde uygulanır.","İki veya daha fazla ilk yardımcı varlığında 30 göğüs basısı, 2 solunum olacak şekilde uygulama yapılır."],ans:3,exp:"İki ilk yardımcı varsa çocuklarda 15:2 oranı uygulanır, 30:2 değil."},
+  {id:92,cat:"Temel Yaşam Desteği",q:"Çocuklarda temel yaşam desteği ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Elin topuğu iman tahtasının alt yarısına yerleştirilir.","Dakikada 100-120 göğüs basısı olacak şekilde bir ritm sağlanır.","Kollar dirseklerden bükülerek basılır.","İman tahtası 5 cm çökecek şekilde basılır."],ans:2,exp:"Kollar dirseklerden bükülmez, dirsekler kilitli ve düz tutularak basılır."},
+  {id:93,cat:"Temel Yaşam Desteği",q:"Bebeklerde temel yaşam desteği ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["İman tahtası 4 cm çökecek şekilde basılır.","Tek ilk yardımcı varsa 30 göğüs basısı 2 solunum desteği uygular.","İki başparmak veya iki parmak tekniği kullanılır.","İki parmakla 45 derece açı ile iman tahtasına basılır."],ans:3,exp:"İki parmak dik olarak basılır, 45 derece açı ile değil."},
+  {id:94,cat:"Temel Yaşam Desteği",q:"Bebeklerde temel yaşam desteği ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Solunum desteği verilemiyorsa yalnızca göğüs basısı yapılır.","Tek ilk yardımcı solunum desteği ve göğüs basısını birlikte yapıyorsa göğüs basısında başparmak tekniği kullanılır.","İki veya daha fazla ilk yardımcı varsa göğüs basısı ve solunum desteği 15:2 şeklinde uygulanır.","Tek ilk yardımcı varsa göğüs basısı ve solunum desteği 30:2 şeklinde uygulanır."],ans:1,exp:"Tek ilk yardımcı iki parmak tekniği kullanır, başparmak tekniği iki kişiyle kullanılır."},
+  {id:95,cat:"Temel Yaşam Desteği",q:"Çocuklarda temel yaşam desteği uygulaması ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Tek ilk yardımcı ile 30 göğüs basısı 2 solunum desteği şeklinde uygulanır.","Birden fazla ilk yardımcı ile 15 göğüs basısı 2 solunum desteği şeklinde uygulanır.","5 dakikada bir solunum kontrolü yapılır.","İlk yardımcı göğüs basısına devam ederken ikinci ilk yardımcı varsa OED cihazını bağlar."],ans:2,exp:"5 dakikada değil, 2 dakikada bir (5 döngü sonra) değerlendirme yapılır."},
+  {id:96,cat:"Temel Yaşam Desteği",q:"Aşağıda solunum desteği uygulaması ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Solunum desteği göğüs kafesi yeterince kalkıncaya kadar verilir.","Solunum desteği 10 saniye sürecek şekilde uygulanır.","Erişkin ve çocuklarda ağızdan ağıza solunum verilir.","Bebeklerde ağızdan ağız ve buruna solunum verilir."],ans:1,exp:"Solunum desteği 1 saniye sürer, 10 saniye değil."},
+  {id:97,cat:"Temel Yaşam Desteği",q:"Temel yaşam desteğinde göğüs basısı uygulaması ile ilgili verilen bilgilerden hangisi doğrudur? (Erişkinde / Ergende / Çocukta / Bebekte)",opts:["Çift elle / Çift elle / İki parmakla / İki parmakla","Çift elle / Tek elle / İki parmakla / İki parmakla","Çift elle / Çift elle / Çift parmakla / Tek parmakla","Çift elle / Tek elle / Tek elle / Tek parmakla"],ans:0,exp:"Erişkin ve ergene çift elle, çocuk ve bebeğe özel tekniklerle basılır."},
+  {id:98,cat:"Temel Yaşam Desteği",q:"Temel yaşam desteğinde göğüs kafesinin çöktürülmesi ile ilgili verilen bilgilerden hangisi doğrudur? (Erişkinde / Ergende / Çocukta / Bebekte)",opts:["5-6 cm / 5-6 cm / 5 cm / 4 cm","5-6 cm / 5 cm / 5 cm / 3 cm","5-6 cm / 5 cm / 4 cm / 3 cm","5-6 cm / 5 cm / 4 cm / 3 cm"],ans:0,exp:"Erişkin 5-6 cm, ergen 5-6 cm, çocuk 5 cm, bebek 4 cm."},
+  {id:99,cat:"Temel Yaşam Desteği",q:"Çocuklarda temel yaşam desteği uygulaması ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Göğüs kafesi 3-4 cm çökecek şekilde göğüs basısı uygulanır.","Çocuklarda tek ilk yardımcı varsa 30 göğüs basısı 2 solunum desteği şeklinde uygulanır.","Dakikada 100-120 bası olacak şekilde göğüs basısı uygulanır.","5 döngü sonunda çocuk kontrol edilir."],ans:0,exp:"Çocuklarda göğüs kafesi 5 cm çöktürülür, 3-4 cm değil."},
+  {id:100,cat:"Temel Yaşam Desteği",q:"Bebeklerde temel yaşam desteği uygulaması ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Bebeklerde temel yaşam desteğine solunumla başlanır.","Dakikada 100-120 bası olacak şekilde göğüs basısı uygulanır.","Göğüs kafesi 4 cm çökecek şekilde göğüs basısı uygulanır.","5 döngü sonunda bebek kontrol edilir."],ans:0,exp:"Bebeklerde de TYD'ye göğüs basısı ile başlanır, solunum ile değil."},
+  {id:101,cat:"Temel Yaşam Desteği",q:"Bebekte/çocukta temel yaşam desteğinin sonlandırılması ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Hastada yaşam belirtisi görülünceye kadar devam edilir.","Solunum gelinceye kadar devam edilir.","10 dakika devam edilip bırakılır.","112 olay yerine gelinceye kadar devam edilir."],ans:2,exp:"10 dakika sonra bırakılmaz, sağlık ekibi gelene kadar devam edilir."},
+  {id:102,cat:"Temel Yaşam Desteği",q:"Bebeklerde göğüs basısı ile ilgili aşağıdakilerden hangisi doğrudur?",opts:["İman tahtasının alt ucuna iki parmak yerleştirilir.","İki meme başı arasından çizilen hayali çizginin ortasına ve iman tahtası üzerine iki parmak yan yana yerleştirilir.","Meme başlarından geçen hayali çizginin sol tarafına iki parmak yerleştirilir.","Sırta 5 vuru şeklinde olmalıdır."],ans:1,exp:"İki meme başı arasındaki çizginin ortasına, iman tahtası üzerine iki parmak yan yana yerleştirilir."},
+  {id:103,cat:"Temel Yaşam Desteği",q:"Çocuklarda temel yaşam desteği uygulaması ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Solunum kontrolü 10 saniyeyi aşmamalıdır.","Solunum yoksa temel yaşam desteğine başlanır.","Göğüs basısı ile başlanır.","Solunum gelince yüzüstü yatırılır."],ans:3,exp:"Solunum geldiğinde yüzüstü değil, derlenme pozisyonuna (yan yatış) alınır."},
+
+  // HAVA YOLU TIKANIKLIĞI (104-116)
+  {id:104,cat:"Hava Yolu Tıkanıklığı",q:"Solunum yolu kısmi olarak tıkanmış bir kişide aşağıdaki belirtilerden hangisi görülmez?",opts:["Öksürür.","Nefes alır.","Konuşamaz.","Nefes alırken ıslık sesi duyulabilir."],ans:2,exp:"Kısmi tıkanıklıkta kişi hâlâ konuşabilir (zor da olsa). Tam tıkanıklıkta konuşamaz."},
+  {id:105,cat:"Hava Yolu Tıkanıklığı",q:"Yetişkinlerde hava yolu tıkanıklığı için yukarıdakilerden hangileri risk oluşturur? (I. Bilinç düzeyindeki azalma, II. Yutma ve öksürük reflekslerini etkileyen nörolojik bozukluklar, III. Solunum sistemini etkileyen hastalıklar, IV. Yaşlılık)",opts:["I-II-III-IV","I-II-III","II-III-IV","II-III-IV"],ans:0,exp:"Tüm maddeler risk faktörüdür."},
+  {id:106,cat:"Hava Yolu Tıkanıklığı",q:"Hava yolu tam olarak tıkanmış bir kişide aşağıdaki belirtlerden hangisi görülür?",opts:["Öksürebilir.","Nefes alamaz.","Konuşabilir.","Ciltte renk değişikliği görülmez."],ans:1,exp:"Tam tıkanıklıkta nefes alamaz, konuşamaz, öksüremez ve morarma olur."},
+  {id:107,cat:"Hava Yolu Tıkanıklığı",q:"Kısmi hava yolu tıkanıklığı olan kişide ilk yardım uygulaması nasıl olmalıdır?",opts:["Karına bası uygulanır.","Sırt vurusu yapılır.","Hastaya dokunulmaz.","Öksürmeye teşvik edilir."],ans:3,exp:"Kısmi tıkanıklıkta kişi öksürmeye teşvik edilir. Diğer müdahaleler gerekmez."},
+  {id:108,cat:"Hava Yolu Tıkanıklığı",q:"Kısmi hava yolu tıkanıklığı olan kişide öksürmede yetersizlik ve yorulma görülürse ilk yardım uygulaması nasıl olmalıdır?",opts:["Karına bası uygulanır.","Sırt vurusu yapılır.","Hastaya dokunulmaz.","Öksürmeye teşvik edilir."],ans:0,exp:"Öksürme yetersiz kalırsa karına bası (Heimlich manevrası) uygulanır."},
+  {id:109,cat:"Hava Yolu Tıkanıklığı",q:"Tam hava yolu tıkanıklığı olan bilinci açık yetişkinde ilk yardım uygulaması nasıl olmalıdır?",opts:["Heimlich manevrası uygulanır.","Kalp masajı yapılır.","Solunum desteğine başlanır.","Öksürmeye teşvik edilir."],ans:0,exp:"Tam tıkanıklıkta bilinci açık yetişkinde Heimlich manevrası uygulanır."},
+  {id:110,cat:"Hava Yolu Tıkanıklığı",q:"Tam hava yolu tıkanıklığında ilk yardım uygulaması ile ilgili aşağıdakilerden hangisi yanlıştır?",opts:["Yetişkin ve çocuklarda sırt vurusu ve karın basısı dönüşümlü uygulanır.","Bebeklerde sırt vurusu ve göğüs basısı dönüşümlü uygulanır.","Kilolu yetişkinlerde sırt vurusu ve göğüs basısı dönüşümlü uygulanır.","Hamilelerde sırt vurusu ve karın basısı dönüşümlü uygulanır."],ans:3,exp:"Hamilelerde karın basısı uygulanmaz, göğüs basısı uygulanır."},
+  {id:111,cat:"Hava Yolu Tıkanıklığı",q:"Hava yolu tam tıkanıklığında Heimlich manevrası uygulama yeri neresi olmalıdır?",opts:["Göğüs kemiğinin ortasına","Göğüs kemiğinin alt ucuna","Göğüs kemiğinin alt ucu ile göbek deliği arasına","Göbeğin üç parmak altına"],ans:2,exp:"Heimlich manevrası göğüs kemiği alt ucu ile göbek deliği arasına uygulanır."},
+  {id:112,cat:"Hava Yolu Tıkanıklığı",q:"Bilinci açık olan yetişkin ve çocukta tam hava yolu tıkanıklığında ilk yardım uygulamaları ile ilgili aşağıdakilerden hangisi yanlıştır?",opts:["112'nin aranması sağlanır.","İki kürek kemiği arasına yönü ileri doğru 5 sırt vurusu uygulanır.","Sırt vurusundan sonra tıkanıklık devam ediyorsa 5 karın basısı uygulanır.","Yetişkin veya çocuk bilincini kaybederse uygulamaya devam edilir."],ans:3,exp:"Bilinç kaybedilirse sırt vurusu/Heimlich bırakılır, TYD'ye geçilir."},
+  {id:113,cat:"Hava Yolu Tıkanıklığı",q:"Bebekte kısmi hava yolu tıkanıklığında aşağıdaki belirtilerden hangisi görülmez?",opts:["Ağlama","Öğürme","Çırpınma","Hiç nefes alamama"],ans:3,exp:"Kısmi tıkanıklıkta bebek kısmen nefes alabilir. 'Hiç nefes alamama' tam tıkanıklık belirtisidir."},
+  {id:114,cat:"Hava Yolu Tıkanıklığı",q:"Bilinci açık bir bebekte havayolu tam tıkanmışsa ne yapılır?",opts:["Yapay solunum uygulanır.","Sırta 5 vuru göğüs kemiğine 5 bası uygulanır.","Temel yaşam desteği uygulanır.","Karına bası uygulanır."],ans:1,exp:"Bebekte 5 sırt vurusu + 5 göğüs basısı dönüşümlü uygulanır. Karına bası uygulanmaz."},
+  {id:115,cat:"Hava Yolu Tıkanıklığı",q:"Bebeklerde hava yolu tam tıkanıklığında ilk yardım uygulamaları ile ilgili aşağıdakilerden hangisi yanlıştır?",opts:["Kürek kemikleri arasına aşağı ileri yöne doğru 5 defa sert sırt vurusu yapılır.","Sırt vurusu başarısız olursa, 5 defa olacak şekilde göğüs basısı yapılır.","Göğüs basısı içeri ve yukarı doğru iterek uygulanır.","Bebek bilincini kaybederse uygulamaya devam edilir."],ans:3,exp:"Bilinç kaybedilirse TYD'ye geçilir, aynı uygulamaya devam edilmez."},
+  {id:116,cat:"Hava Yolu Tıkanıklığı",q:"Heimlich manevrası uygulanırken hastanın bilinci kapanırsa ne yapılır?",opts:["Heimlich manevrası devam edilir.","Sırta 5 vuru göğüs kemiğine 5 bası uygulanır.","Temel yaşam desteği uygulanır.","Karına bası uygulanır."],ans:2,exp:"Bilinç kapanırsa derhal temel yaşam desteğine geçilir."},
+
+  // BİLİNÇ BOZUKLUKLARI VE CİDDİ HASTALIK DURUMLARI (117-158)
+  {id:117,cat:"Bilinç Bozuklukları",q:'"Bilincin hafif uyku halinden hiçbir uyarana yanıt vermediği derin uyku haline kadar olan değişimlerini kapsayan durum" ne olarak tanımlanır?',opts:["Bilinç bozukluğu","Bilinç açıklığı","Bayılma","Bayılayazma"],ans:0,exp:"Tanım bilinç bozukluğunun tanımıdır."},
+  {id:118,cat:"Bilinç Bozuklukları",q:"Aşağıda verilenlerden hangisi bilinç durumu değerlendirmesi için kullanılan USAY (AVPU) ölçeği ile ilgili yanlıştır?",opts:["Alert - Uyanıklık","Verbal - Sesli uyarana yanıt","Pain - Ağrılı uyarana yanıt","Unresponsive - Yanıtlı"],ans:3,exp:"U = Unresponsive yani Yanıtsız demektir, Yanıtlı değil."},
+  {id:119,cat:"Bilinç Bozuklukları",q:"Aşağıda USAY (AVPU) ölçeği ile ilgili verilenlerden hangisi yanlıştır?",opts:["Bilinç durumu değerlendirmesi için USAY ölçeği kullanılır.","Alert/Uyanık kişi sizinle normal şekilde konuşur.","Verbal/Sesli uyaranlara cevap veren kişi sorulan sorulara cevap verir.","Pain/Ağrılı uyarana cevap varsa bilinci tamamen kapalıdır."],ans:3,exp:"Ağrılı uyarana cevap varsa bilinç tamamen kapalı değildir, kısmen kapalıdır."},
+  {id:120,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi USAY kriterlerine göre bilinç kontrolü yapılırken ağrılı uyaran verilebilecek yerlerden değildir?",opts:["Yüzüne tokat atmak","İki kaşın orta noktasına bastırmak","İman tahtası üzerine konulup bastırmak","Omuzlara hafifçe dokunmak"],ans:0,exp:"Yüzüne tokat atmak uygun bir ağrılı uyaran yöntemi değildir."},
+  {id:121,cat:"Bilinç Bozuklukları",q:'Aşağıdakilerden hangisi "kişinin iç ve dış uyaranlardan haberdar olmadığı, gözlerinin kapalı olduğu ve uykuya benzeyen ancak uyandırmanın mümkün olmadığı durumu" tanımlamaktadır?',opts:["Şok","Bayılma","Koma","Havale"],ans:2,exp:"Tanım komanın tanımıdır."},
+  {id:122,cat:"Bilinç Bozuklukları",q:"Solunumu olan ve bilinci tamamen kapalı hasta/yaralıya aşağıdaki pozisyonlardan hangisi verilir?",opts:["Derlenme pozisyonu","Şok pozisyonu","Yarı oturur pozisyon","Sırt üstü yatış pozisyonu"],ans:0,exp:"Bilinci kapalı ama solunumu olan hastaya derlenme pozisyonu verilir."},
+  {id:123,cat:"Bilinç Bozuklukları",q:"Bilinç bozukluğu durumunda aşağıdakilerden hangisi yapılmaz?",opts:["Bayılan kişiye şok pozisyonu verilir.","Bilinci kapalı ve solunumu varsa derlenme pozisyonu verilir.","Kusma varsa derlenme pozisyonu verilir.","Bilinci kapalı olan hastaya yarı oturur pozisyon verilir."],ans:3,exp:"Bilinci kapalı hastaya yarı oturur pozisyon verilmez."},
+  {id:124,cat:"Bilinç Bozuklukları",q:"Bilinç bozuklukları ile ilgili bilgilerden hangisi yanlıştır?",opts:["Yüksek ateşi olan çocukta oda sıcaklığındaki su ile ateş düşürülmeye çalışılır.","İnmeden şüphelenilen hastaya rahat pozisyon verilir.","Kan şekeri düşen bilinçli hastaya ağızdan kesinlikle bir şey verilmez.","Bayılma öncesi durumda fiziksel karşı basınç manevraları uygulanır."],ans:2,exp:"Kan şekeri düşen BİLİNÇLİ hastaya şekerli gıda verilebilir. 'Kesinlikle bir şey verilmez' yanlıştır."},
+  {id:125,cat:"Bilinç Bozuklukları",q:'"Beyne giden kan akışının azalması ile gelişen kısmi veya tam bir bilinç kaybı" olarak tanımlanan kavram aşağıdakilerden hangisidir?',opts:["Koma","Bayılma","Sıcak çarpması","Kalp spazmı"],ans:1,exp:"Tanım bayılmanın tanımıdır."},
+  {id:126,cat:"Bilinç Bozuklukları",q:"Yukarıda verilenlerden hangileri bayılma nedenlerindendir? (I. Korku, II. Kapalı ortam, III. Aniden ayağa kalkma, IV. Kan şekerinin düşmesi, V. Şiddetli enfeksiyonlar, VI. Kan basıncının düşmesi)",opts:["I-II-III-IV-V-VI","I-II-III-VI","III-IV-V-VI","I-III-IV-V-VI"],ans:0,exp:"Tüm maddeler bayılma nedenidir."},
+  {id:127,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi bayılma belirtilerinden değildir?",opts:["Baş dönmesi","Terleme","Bulanık görme","Solunum durması"],ans:3,exp:"Solunum durması bayılma belirtisi değildir, çok daha ciddi bir durumdur."},
+  {id:128,cat:"Bilinç Bozuklukları",q:"Bayılan bir kişiye ilk yardım uygulaması olarak aşağıdakilerden hangisi yapılmalıdır?",opts:["Yüzüne su serpilir.","Şok pozisyonu verilir.","Şakakları ovulur.","Yanağına tokat atılır."],ans:1,exp:"Bayılan kişiye şok pozisyonu (bacaklar yukarı) verilir."},
+  {id:129,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi bayılan bir kişiye yapılan ilk yardım uygulamalarından değildir?",opts:["Hamileliğin geç dönemlerinde ise sol tarafına yatırılır.","Şok pozisyonu verilir.","Sıkan kıyafetleri gevşetilir.","Kusma varsa sırtüstü pozisyon verilir."],ans:3,exp:"Kusma varsa sırtüstü değil, derlenme pozisyonu verilir."},
+  {id:130,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi bayılma durumunda dikkat edilmesi gereken hususlardandır?",opts:["Yiyecek içecek verilir.","Kolonya koklatılır.","Kişi düz zemine yatırılır.","Üstüne su dökülür."],ans:2,exp:"Bayılan kişi düz zemine yatırılır ve şok pozisyonu verilir."},
+  {id:131,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi bayılma öncesi (bayılayazma) uygulanan fiziksel karşı basınç manevralarından değildir?",opts:["Çömelme pozisyonu alınır.","Boyun öne doğru eğilir ve çene göğse değdirilmeye çalışılır.","Eller yumruk yapılarak var gücüyle sıkılır.","Eller basın üzerine konulup beklenir."],ans:3,exp:"Eller basın üzerine konulup beklemek karşı basınç manevrası değildir."},
+  {id:132,cat:"Bilinç Bozuklukları",q:'Aşağıdakilerden hangisi "beyindeki bir damarın aniden tıkanması ya da kanamasına bağlı olarak ortaya çıkan durumu" tanımlar?',opts:["Havale","Sara krizi","İnme","Kan şekeri düşüklüğü"],ans:2,exp:"Tanım inmenin tanımıdır."},
+  {id:133,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi inme/felç belirtilerinden değildir?",opts:["Vücut bölgelerinde başlayan ani uyuşma","Görmede bulanıklık","Ağızda çürük elma kokusu","Konuşmada zorlanma"],ans:2,exp:"Ağızda çürük elma kokusu diyabetik ketoasidoz belirtisidir, inme değil."},
+  {id:134,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisinin değerlendirilmesinde FAST ölçeği kullanılır?",opts:["Astım","Sara (Epilepsi)","Bayılazma","İnme (Felç)"],ans:3,exp:"FAST ölçeği inme (felç) değerlendirmesinde kullanılır: Face, Arm, Speech, Time."},
+  {id:135,cat:"Bilinç Bozuklukları",q:"İnme geçirdiğinden şüphe edilen kişide kullanılan FAST ölçeği ile ilgili verilenlerden hangisi doğru değildir?",opts:["Gülümsemesi ya da dişlerini göstermesi istendiğinde iki taraf eşit hareket ediyorsa","Kollarını öne doğru tutması istendiğinde kollardan biri hareket etmez ya da iner","Kelimeleri söylerken sorun yaşıyor veya hiç konuşamıyorsa","112 acil yardım numarası aranarak sağlık kuruluşuna nakledilmesi"],ans:0,exp:"İnmede yüzde asimetri olur. İki taraf eşit hareket ediyorsa inme bulgusu yoktur."},
+  {id:136,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi inme geçiren kişide yapılması gereken ilk yardım uygulamalarından değildir?",opts:["112 acil yardım numarası aranır.","Yaşam bulguları takip edilir.","Yiyecek ya da içecek verilir.","Oturamıyorsa derlenme pozisyonuna getirilir."],ans:2,exp:"İnme geçiren kişiye yiyecek veya içecek verilmez, yutma güçlüğü olabilir."},
+  {id:137,cat:"Bilinç Bozuklukları",q:'"Kişinin istemi dışında vücut kaslarının bir bölümünün ya da tamamının sarsılarak kasılması sonucu ortaya çıkan hastalık" aşağıdakilerden hangisidir?',opts:["Sara","Koma","Senkop","Konversiyon"],ans:0,exp:"Tanım sara (epilepsi) krizinin tanımıdır."},
+  {id:138,cat:"Bilinç Bozuklukları",q:"Sara krizi ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Kişi kendisi isteyerek nöbet geçirebilir.","Uykusuzluk, açlık, yüksek ateşe bağlı ortaya çıkabilir.","Zehirlenme, madde bağımlılığına bağlı ortaya çıkabilir.","Herhangi bir nedenle beyin hasarı olan kişide görülebilir."],ans:0,exp:"Sara krizi istemsizdir, kişi isteyerek nöbet geçiremez."},
+  {id:139,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi sara krizinde doğru ilk yardım uygulamasıdır?",opts:["Nöbet süresi kaydedilir.","Soğan koklatılır.","Kilitlenmiş çene açılır.","Dişlerin arasına cisim yerleştirilir."],ans:0,exp:"Sara krizinde nöbet süresi kaydedilir, ağıza cisim konulmaz ve çene zorla açılmaz."},
+  {id:140,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi sara krizi geçiren kişide ilk yardım uygulamalarından değildir?",opts:["Başka bir alana taşımaya çalışılmamalıdır.","Hastanın çırpınması engellenir.","Giysiler gevşetilir.","Yaralanması engellenir."],ans:1,exp:"Hastanın çırpınması engellenmez, sadece güvenliği sağlanır."},
+  {id:141,cat:"Bilinç Bozuklukları",q:"Sara krizi ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Hasta kriz geçirirken kendini koruyarak yere kontrollü düşer.","Nöbet öncesi bağırma duyulabilir.","Hastada normalde olmayan kokuları alma gibi ön belirtiler görülebilir.","Tüm vücutta yaygın kasılmalar görülebilir."],ans:0,exp:"Kriz sırasında düşüş kontrolsüzdür, kontrollü değildir."},
+  {id:142,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi sara krizinde nöbet sonrası yapılması gereken ilk yardım uygulamasından değildir?",opts:["Gerekliyse 112 acil yardım numarası aranır.","Yaşam bulguları takip edilir.","Sorulan sorulara net cevap vermesi beklenir.","Hastanın/yaralının yanında kalınır."],ans:2,exp:"Nöbet sonrası bilinç bulanık olabilir, net cevap vermesi beklenmez."},
+  {id:143,cat:"Bilinç Bozuklukları",q:"Çocukta ateşe bağlı nöbette ilk yardım ile ilgili aşağıdakilerden hangisinin yapılması doğrudur?",opts:["Hemen su içirilmelidir.","Oda sıcaklığındaki su ile ateş düşürülmelidir.","Üzerinde bulunan giysiler çıkarılmamalıdır.","Nöbeti durdurulmaya çalışılmalıdır."],ans:1,exp:"Ateşe bağlı nöbette oda sıcaklığında su ile vücut silinerek ateş düşürülür."},
+  {id:144,cat:"Bilinç Bozuklukları",q:"Çocukluk çağı ateşe bağlı nöbeti olan hastada aşağıdaki ilk yardım uygulamalarından hangisi yanlıştır?",opts:["Çocuk hemen buzlu suya sokulur.","Yiyecek ya da içecek verilmemelidir.","112 acil yardım aranır.","Çocuğa derlenme pozisyonu verilir."],ans:0,exp:"Buzlu suya sokulmamalıdır, oda sıcaklığında su kullanılır."},
+  {id:145,cat:"Bilinç Bozuklukları",q:"Kan şekerinin düştüğünden şüphelenilen kişiye yapılacak ilk yardım uygulaması nasıl olmalıdır?",opts:["Kesinlikle müdahale edilmez.","Şekerli içecek ile düzeliyorsa şeker verilmeye devam edilmez.","Bilinci kapalıysa hastaya şok pozisyonu verilir.","Bilinci açıksa ve kusmuyorsa ağızdan şekerli içecekler verilir."],ans:3,exp:"Bilinci açık ve kusmayan hastaya şekerli içecek verilir."},
+  {id:146,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi kan şekerinin aşırı yükseldiğini gösteren belirtilerden biridir?",opts:["Nefeste çürük elma (aseton) kokusu","Nabızda yavaşlama","Solunumun yavaşlaması","Ciltte morarma"],ans:0,exp:"Nefeste aseton (çürük elma) kokusu yüksek kan şekerinin (ketoasidoz) önemli belirtisidir."},
+  {id:147,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi bilinçli açık ve kan şekeri aşırı yükselmiş kişide yapılacak ilk yardım uygulamalarından değildir?",opts:["Reçeteli ilaç alıp almadığı sorulur.","Su içmeye teşvik edilir.","Yaşam bulguları takip edilir.","Bilinci kaparırsa yarı oturur pozisyon verilir."],ans:3,exp:"Bilinci kapanırsa yarı oturur değil derlenme pozisyonu verilir."},
+  {id:148,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi kan şekeri düşüklüğünden şüphelenilen kişide dikkat edilecek hususlardan değildir?",opts:["İnsülin yapılmalı","Yaşam bulguları kontrol edilmeli","112 acil yardım numarası aranmalı","Düşüklüğü veya yüksekliği ayırt edilemiyorsa şeker verilmemeli"],ans:3,exp:"Ayırt edilemiyorsa şeker vermek düşüklükte hayat kurtarıcıdır. D seçeneği yanlış bilgidir."},
+  {id:149,cat:"Bilinç Bozuklukları",q:'Aşağıdakilerden hangisi "dil veya boğazda şişme sonrası hava yolunda daralma ve nefes almayı zorlaştıran durumu" ifade eder?',opts:["Havale","İnme","Anafilaksi","Koma"],ans:2,exp:"Anafilaksi: Ciddi alerjik reaksiyon sonucu hava yolu daralması ve şok."},
+  {id:150,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi şiddetli alerji/anafilaksi belirtilerinden değildir?",opts:["Yüz, dudaklar, göz kapakları ve dilde şişme","Kulakta uğultu ve çınlama","Hırıltılı solunum ya da sürekli öksürük","Vücutta yaygın kızarıklık ve döküntüler"],ans:1,exp:"Kulakta uğultu ve çınlama anafilaksi belirtisi değildir."},
+  {id:151,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi şiddetli alerji/anafilaksi durumunda yapılması gereken uygulamalardan değildir?",opts:["Kişinin rahat nefes alıp verebileceği pozisyonu almasına yardım edilir.","Kişinin kendiliğinden iyileşmesi beklenir.","Kişinin ilacı varsa kendisinin almasına yardım edilir.","112 acil yardım ekibi gelinceye kadar kişinin yanında kalınır."],ans:1,exp:"Anafilaksi hayatı tehdit eder, kendiliğinden iyileşme beklenmez."},
+  {id:152,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi astım atağı belirtilerinden değildir?",opts:["Nefes almakta zorlanma","Fışkırır tarzda kusma","Nefes verirken ıslık sesi duyulması","Göğüste sıkışma veya ağrı hissi"],ans:1,exp:"Fışkırır tarzda kusma astım belirtisi değildir."},
+  {id:153,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi astım atağında kişinin durumunun kötüleştiğini gösteren belirtilerden değildir?",opts:["Normal konuşmanın bozulması (cümle kuramama)","İlaçlarını (inhaler) kullanmasına rağmen belirtilerin artması","Dudakların ve tırnakların gri-mavi ton alması","Bulantı olmadan kusması"],ans:3,exp:"Bulantı olmadan kusma astım atağının kötüleşme belirtisi değildir."},
+  {id:154,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi astım atağında doğru ilk yardım uygulamalarından biridir?",opts:["Hasta mutlaka yere yatırılmalıdır.","Hasta yürütülerek sağlık kuruluşuna ulaştırılmalıdır.","Hastanın kendisine ait ilaçlarını almasına yardım edilmelidir.","Hastanın hareket etmemesi sağlanmalıdır."],ans:2,exp:"Astım hastasına ilaçlarını (inhaler) kullanmasında yardım edilir."},
+  {id:155,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi astım atağında doğru ilk yardım uygulamalarından değildir?",opts:["Hastanın en rahat olduğu pozisyonu alması sağlanır.","Hasta bilincini kaybederse şok pozisyonu verilir.","Hastanın kendisine ait ilaçları ve mümkünse oksijen almasına yardım edilir.","İlaçları aldıktan sonra 5 dakika içinde düzelme olmazsa 112 acil yardım numarası aranır."],ans:1,exp:"Bilinç kaybında şok pozisyonu değil, derlenme pozisyonu verilir."},
+  {id:156,cat:"Bilinç Bozuklukları",q:"Kronik Obstrüktif Akciğer Hastalığı (KOAH) ile ilgili aşağıda verilen bilgilerden hangisi yanlıştır?",opts:["Sıklıkla gençlerde görülen bir hastalıktır.","Genellikle sigara kullanımına bağlı görülür.","Nefes almayı zorlaştıran hava yolu tıkanıklığıdır.","Oturur pozisyonda daha rahat nefes alırlar."],ans:0,exp:"KOAH genç değil, genellikle 40 yaş üstü kişilerde görülür."},
+  {id:157,cat:"Bilinç Bozuklukları",q:"Aşağıdakilerden hangisi KOAH atağı sırasında yapılması gereken ilk yardım uygulamalarından değildir?",opts:["Hastanın kendisine ait ilaçlarını almasına yardım edilir.","Varsa oksijen almasına yardım edilir.","Salgılarını atabilmesi için öksürmeye teşvik edilir.","Hasta sırtüstü düz yatırılır."],ans:3,exp:"KOAH hastası sırtüstü yatırılmaz, oturur veya yarı oturur pozisyonda tutulur."},
+  {id:158,cat:"Bilinç Bozuklukları",q:"Çok hızlı nefes alıp verme (hiperventilasyon) ile ilgili verilen bilgilerden hangisi yanlıştır?",opts:["Duygusal sıkıntılar ve stres sonucu ortaya çıkabilir.","Eller, ayaklar ve ağız çevresinde karıncalanma ve uyuşma görülebilir.","Karın kasları kullanılarak solunum egzersizleri yaptırılır.","Kişinin yürütülerek hareket etmesi sağlanır."],ans:3,exp:"Hiperventilasyonda kişi sakinleştirilir, yürütülmez."},
+
+  // KANAMALAR (159-175)
+  {id:159,cat:"Kanamalar",q:"Kalp atımları ile uyumlu olarak fışkırır tarzda, çok kısa sürede büyük miktarda kan kaybına neden olabilen en ciddi kanama hangi damar yaralanmasında ortaya çıkar?",opts:["Atardamar","Toplardamar","Kılcal damar","Lenf damarı"],ans:0,exp:"Atardamar (arter) kanaması fışkırır tarzda ve çok ciddidir."},
+  {id:160,cat:"Kanamalar",q:"Aşağıdakilerden hangisi kanamanın ciddiyetini belirleyen durumlardan değildir?",opts:["Kanamanın hızı","Vücutta kanın aktığı bölge","Kanamanın sızıntı şeklinde olması","Kanama miktarı"],ans:2,exp:"Sızıntı şeklinde kanama genellikle kılcal damar kanamasıdır ve ciddiyet belirleyici değildir."},
+  {id:161,cat:"Kanamalar",q:"Kanamayı durdurmak için ilk yardımcının yapması gereken aşağıdakilerden hangisidir?",opts:["Bası noktalarına baskı uygulanır.","Kanamalı bölgenin üzerine turnike uygulanır.","Kanamalı bölge su ile yıkanır.","Kanamalı bölgenin üzeri temiz bir bezle kapatılarak yaraya baskı uygulanır."],ans:3,exp:"İlk müdahale: Temiz bezle doğrudan yaraya baskı uygulamaktır."},
+  {id:162,cat:"Kanamalar",q:"Aşağıdakilerden hangisi dış kanama ilk yardım uygulamalarından değildir?",opts:["Yara üzerine en az 5 dakika boyunca sabit, kesintisiz tam bası uygulanmalı","Yama üzerindeki ilk bez ıslanırsa, ilk bezi kaldırmadan üzerine başka bez koyarak basıya devam edilmeli","Doğrudan basıda kullandığımız bezleri sabit tutmak için basınçlı bandaj uygulanmalı","Basınçlı bandaj dolaşımı engelleyecek kadar sıkılmalı"],ans:3,exp:"Basınçlı bandaj dolaşımı engelleyecek kadar sıkılmamalıdır."},
+  {id:163,cat:"Kanamalar",q:"Turnike (boğucu sargı) aşağıdakilerden hangisinde uygulanmaz?",opts:["Doğrudan bası ile durdurulamayan kanamalarda","Çok sayıda hastanın/yaralının bulunduğu ortamda tek ilk yardımcı varsa","Uzuv kopmalarında","Basınçlı bandaj ile durdurulamayan kanamalarda"],ans:0,exp:"Cevap anahtarına göre A doğrudur. Turnike son çare olarak kullanılır."},
+  {id:164,cat:"Kanamalar",q:"Aşağıdaki durumlardan hangisinde turnike uygulanabilir?",opts:["Kanaması olan her hastada","Çok sayıda yaralının bulunduğu bir ortamda tek ilkyardımcı varsa","Toplardamar kanamalarında","İç kanamalarda"],ans:1,exp:"Çok sayıda yaralı varsa ve tek ilk yardımcı varsa turnike uygulanabilir."},
+  {id:165,cat:"Kanamalar",q:"Aşağıdakilerden hangisi dış kanamalarda turnike uygulama basamaklarından değildir?",opts:["Kol ve uyluk gibi tek kemikli bölgelere uygulanır.","Kanamaya en yakın ve deri bütünlüğü bozulmamış olan bölgeye uygulanır.","Kanama durduktan sonra sıkmaya devam edilir.","Birden fazla hasta/yaralı varsa hastanın alnına 'Turnike/T' yazılır."],ans:2,exp:"Kanama durduktan sonra gereksiz yere sıkmaya devam edilmez."},
+  {id:166,cat:"Kanamalar",q:"Aşağıdakilerden hangisi turnike uygulaması ile ilgili doğru bilgi değildir?",opts:["Turnike uygulaması için ip kullanılır.","Kanamaya en yakın ve deri bütünlüğü bozulmamış olan bölgeye uygulanır.","Turnike bölgesi görülecek şekilde hastanın/yaralının üzeri örtülür.","Turnike üzerine uygulamanın yapıldığı saati yazılır."],ans:0,exp:"Turnike için ip kullanılmaz, geniş bantlar kullanılır. İp doku hasarı yapar."},
+  {id:167,cat:"Kanamalar",q:"Aşağıdaki durumlardan hangisinde turnike uygulanmalıdır?",opts:["Karın yaralanması","Ezici yaralanma","Göğüs yaralanması","Uzuv kopması"],ans:3,exp:"Uzuv kopmasında turnike uygulanır."},
+  {id:168,cat:"Kanamalar",q:"Aşağıdakilerden hangisi hasta/yaralıya şok pozisyonu uygulamasını tarif eder?",opts:["Düz olarak sırt üstü yatırılıp ayaklarının 30-60 derece kaldırılması","Düz olarak sırt üstü ve dizlerinin bükülerek yatırılması","Altta kalan kolu başın altında olacak şekilde yan pozisyonda yatırılması","Yüzükoyun düz yatırılması"],ans:0,exp:"Şok pozisyonu: Sırt üstü yatırılıp bacaklar 30-60 derece kaldırılır."},
+  {id:169,cat:"Kanamalar",q:"Aşağıdaki durumlardan hangisinde şok pozisyonu verilir?",opts:["Bayılma","Baş yaralanması","Göğüs ağrısı","Göğüs yaralanması"],ans:0,exp:"Bayılma durumunda şok pozisyonu verilir."},
+  {id:170,cat:"Kanamalar",q:"Aşağıdakilerden hangisi iç kanama belirtilerinden değildir?",opts:["Ağız, burun, kulaktan kan gelmesi","Solunum sayısının artması","Sıcak, kırmızı, kuru cilt","Bilinç değişikliği"],ans:2,exp:"İç kanamada cilt soluk, soğuk ve nemli olur; sıcak kırmızı kuru cilt değildir."},
+  {id:171,cat:"Kanamalar",q:"Aşağıdakilerden hangisi iç kanamada ilk yardım uygulama basamaklarından değildir?",opts:["Solunumu ve dolaşımı değerlendirilir.","Mümkün olduğunca hareket ettirilmez.","Ağızdan yiyecek içecek verilir.","Üzeri örtülür, ancak aşırı ısıtılmaz."],ans:2,exp:"İç kanamada ağızdan yiyecek içecek verilmez."},
+  {id:172,cat:"Kanamalar",q:"Hangisi uzuv kopmasında ilk yardım uygulama basamaklarından değildir?",opts:["Kopan uzuv parçası su ile yıkanır.","Uzuv su geçirmez ve ağzı kapalı bir plastik torbaya yerleştirilir.","Uzvun konduğu plastik torba içerisine bir ölçek suya iki ölçek buz konulmuş ikinci bir torbaya koyulur.","Üzerine yaralı ad ve soyadı yazılıp en geç 6 saat içinde yaralı ile birlikte sağlık kuruluşuna ulaştırılır."],ans:0,exp:"Kopan uzuv su ile yıkanmaz, temiz bez/gazlı bezle sarılır."},
+  {id:173,cat:"Kanamalar",q:"Yabancı cisim batmasında ilk yardımda aşağıdakilerden hangi yapılmalıdır?",opts:["Cisim çıkartılarak en yakın sağlık kuruluşuna götürülür.","Cisim çıkarılmadan etrafına gazlı bez yerleştirilerek sabitlenir.","Cisim hareket ettirilir, çıkmıyorsa etrafı gazlı bez ile sarılır.","Üzerine yaralı ad ve soyadı yazılıp en geç 6 saat içinde yaralı ile birlikte sağlık kuruluşuna ulaştırılır."],ans:1,exp:"Batmış cisim çıkarılmaz, etrafı desteklenerek sabitlenir."},
+  {id:174,cat:"Kanamalar",q:"Aşağıdakilerden hangisi burun kanamasında yapılan ilk yardım uygulaması değildir?",opts:["Sakinleştirilir ve oturtulur.","Boyun yaralanması yoksa başı öne eğilir.","Burundan nefes alması söylenir.","Burun kanatları 10-15 dakika sıkılır."],ans:2,exp:"Burun kanamasında burundan nefes alınmaz, ağızdan nefes alınır."},
+  {id:175,cat:"Kanamalar",q:"Aşağıdakilerden hangisi kulak kanamasında yapılan ilk yardım uygulamasıdır?",opts:["Kanama ciddiyse kulağı tıkamadan temiz bezle kapatılır.","Kanama hafifse kulak temiz bezle tıkanır.","Bilinci açıksa derlenme pozisyonu verilir.","Bilinci kapalıysa sırtüstü pozisyonu verilir."],ans:0,exp:"Kulak kanamasında kulak tıkanmaz, temiz bezle kapatılır."},
+
+  // ŞOK VE GÖĞÜS AĞRISI (176-190)
+  {id:176,cat:"Şok ve Göğüs Ağrısı",q:'"Dokuların ihtiyacı olan oksijen ve diğer temel gereksinimlerin dolaşım bozukluğu nedeniyle sağlanamaması durumu" ne olarak tanımlanır?',opts:["Şok","Koma","Anafilaksi","İnme"],ans:0,exp:"Tanım şokun tanımıdır."},
+  {id:177,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi şok çeşitlerinden değildir?",opts:["Kan kaybına bağlı gelişen şok","Kalp rahatsızlıklarına bağlı gelişen şok","Akciğere pıhtı atmasına bağlı gelişen şok","Vücutta sıvının dengeli olmasına bağlı gelişen şok"],ans:3,exp:"Sıvının dengeli olması normal durumdur, şok nedeni değildir."},
+  {id:178,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi kalp rahatsızlıklarına bağlı gelişen şok çeşitlerindendir?",opts:["Kardiyojenik Şok","Hemorajik Şok","Dağılımsal Şok","Hipovolemik Şok"],ans:0,exp:"Kardiyojenik şok kalp kaynaklı şoktur."},
+  {id:179,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi şok açısından risk altında olan hastalardan/yaralılardan değildir?",opts:["Şiddetli dış kanaması olanlar","Eklem burkulması olanlar","Ciddi enfeksiyonu olanlar","Ciddi alerjik reaksiyonu olanlar"],ans:1,exp:"Eklem burkulması genellikle şok riski taşımaz."},
+  {id:180,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi şok belirtilerinden değildir?",opts:["Baş dönmesi","Dudak çevresinde solukluk","Ciltte soğukluk, solukluk ve nemlilik","Kan basıncında artma"],ans:3,exp:"Şokta kan basıncı düşer, artmaz."},
+  {id:181,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi şokta hasta/yaralıya yapılan ilk yardım uygulamasından değildir?",opts:["Bilinci kontrol edilir.","Kusuyorsa sırtüstü yatırılır.","Temiz hava soluması sağlanır.","Üzeri örtülür."],ans:1,exp:"Kusan hasta sırtüstü yatırılmaz, derlenme pozisyonuna alınır."},
+  {id:182,cat:"Şok ve Göğüs Ağrısı",q:"Şoktaki hasta/yaralıya aşağıdakilerden hangisinin yapılması doğrudur?",opts:["Kalp krizi şüphesi varsa bacaklar kaldırılır.","Sıkan kıyafetler gevşetilir.","Hasta kusuyorsa sırtüstü yatırılır.","Hasta/yaralı hareket ettirilir."],ans:1,exp:"Sıkan kıyafetler gevşetilir, hasta rahatlatılır."},
+  {id:183,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi kalp krizinde ağrının hissedildiği yer değildir?",opts:["Kollara yayılan ağrı","Göğüs ortasında sıkıştırıcı ağrı","Ayağa kadar inen kasık ağrısı","Mideye yayılan ağrı"],ans:2,exp:"Kalp krizinde ağrı kollara, çeneye, sırta yayılır; kasık ve ayağa yayılma tipik değildir."},
+  {id:184,cat:"Şok ve Göğüs Ağrısı",q:"Aşağıdakilerden hangisi göğüs ağrısı olan hasta/yaralıda yapılacak ilk yardım uygulaması değildir?",opts:["Yürüterek hastaneye götürülür.","Kıyafetleri sıkıysa gevşetilir.","Güven verilir ve sakinleştirilir.","Reçeteli ilacını almasına yardımcı olunur."],ans:0,exp:"Göğüs ağrısı olan hasta yürütülmez, hareket ettirilmez."},
+  {id:185,cat:"Şok ve Göğüs Ağrısı",q:"Göğüs ağrısı olan hasta/yaralıda hangisinin yapılması doğru değildir?",opts:["Solunumu durursa derlenme pozisyonu verilmelidir.","İlacını almasına rağmen ağrıda azalma olmuyorsa kalp krizi kabul edilmelidir.","Reçeteli ilacını almasına yardımcı olunmalıdır.","Hastanın hareket etmemesi sağlanmalıdır."],ans:0,exp:"Solunum durursa derlenme değil, TYD başlatılır."},
+
+  // YARALANMALAR (186-201)
+  {id:186,cat:"Yaralanmalar",q:"Yukarıdakilerden hangileri baş yaralanması belirtilerindendir? (I. Bilinç değişikliği, II. Hafıza kaybı, III. Öksürük, IV. Göz çevresinde renk değişikliği, V. Başta yara, şişlik, VI. Üreme organından kan gelmesi, VII. Kafatasında şekil bozukluğu)",opts:["I-II-IV-V-VII","VII-III-IV-II-I","II-III-IV-VI-VII","VII-VI-V-IV-III"],ans:0,exp:"III (öksürük) ve VI (üreme organından kanama) baş yaralanması belirtisi değildir."},
+  {id:187,cat:"Yaralanmalar",q:"Bilinci açık, boyun ve omurga yaralanması olan hasta/yaralıda ilk yardım olarak aşağıdakilerden hangisinin yapılması yanlıştır?",opts:["Hareket etmemesi söylenir.","Boyunluk takılır.","Kıyafetleri sıkıysa gevşetilir.","Baş ve boyun sabit tutulur."],ans:1,exp:"İlk yardımcı boyunluk takmaz, baş-boyun sabit tutulur ve sağlık ekibi beklenir."},
+  {id:188,cat:"Yaralanmalar",q:"Bilinci kapalı, boyun ve omurga yaralanması olan hasta/yaralıda ilk yardım olarak aşağıdakilerden hangisinin yapılması doğrudur?",opts:["Baş-boyun ve omurga aynı hizada tutularak derlenme pozisyonuna getirilir.","Boyunluk takılır.","Kırık bölgesine bası uygulanır.","Saplanmış bir nesne varsa çıkarılır."],ans:0,exp:"Bilinci kapalı omurga yaralısına baş-boyun hizası korunarak derlenme pozisyonu verilir."},
+  {id:189,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi göğüs yaralanması belirtilerinden değildir?",opts:["Nefes darlığı","Nefes alıp verirken ağrı","Ezici yaralanmalarda ağrı ve morarma","Yara yerinde kaşıntı hissi"],ans:3,exp:"Kaşıntı hissi göğüs yaralanması belirtisi değildir."},
+  {id:190,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi açık göğüs yaralanması olan hasta/yaralıda yapılması gereken ilk yardım uygulaması değildir?",opts:["Bilinci kontrol edilir.","112 acil yardım numarası aranır.","Yaşam bulguları kontrol edilir.","Sırt üstü pozisyona getirilir."],ans:3,exp:"Açık göğüs yaralanmasında sırt üstü değil, yaralı tarafına yatırılır."},
+  {id:191,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi açık göğüs yaralanması olan hasta/yaralıda yapılması gereken ilk yardım uygulaması değildir?",opts:["Bilinci kontrol edilir.","Göğse saplanmış cisim varsa çıkarılır.","Yarı oturur pozisyona getirilip yarasının olduğu tarafa doğru eğilir.","Yaralanma yerinde kanama varsa kanama bası ile kontrol edilir."],ans:1,exp:"Göğse batmış cisim çıkarılmaz, etrafı sabitlenir."},
+  {id:192,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi ezici (künt) karın yaralanması belirtilerinden değildir?",opts:["Karında ağrı, hassasiyet","Fışkırır tarzda kanama","Bulantı, kusma","Karında ezikler"],ans:1,exp:"Fışkırır tarzda kanama açık yaralanma belirtisidir, künt yaralanmanın değil."},
+  {id:193,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi karın tahta gibi sert olduğunda düşünülebilecek yaralanmalardandır?",opts:["Delici yaralanmalar","Omurga yaralanmaları","Göğüs yaralanmaları","Baş yaralanmaları"],ans:0,exp:"Karın sertliği delici karın yaralanmasının önemli bulgusudur."},
+  {id:194,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi ezici (künt) karın yaralanmasında yapılması gereken ilk yardım uygulaması değildir?",opts:["Yaşam bulguları kontrol edilir.","İç kanama ve buna bağlı şok bulguları izlenir.","Bol su içirilir.","Sorumluluk kişi hastanın/yaralının ayak kısmını tutan kişi olmalıdır."],ans:2,exp:"Karın yaralanmasında ağızdan hiçbir şey verilmez."},
+  {id:195,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi delici (penetran) karın yaralanması belirtilerinden değildir?",opts:["Cilt bütünlüğünün bozulmuş olması","Karında saplanmış bir cisim olması","Delici aletin giriş veya çıkış izlerinin bulunması","Ciltten dışarı çıkan iç organların olması"],ans:3,exp:"Ciltten organ çıkması eviserasyon olup her delici yaralanmada olmaz."},
+  {id:196,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi delici (penetran) karın yaralanmalarında yapılması gereken ilk yardım uygulaması değildir?",opts:["Dışarı çıkan organlar yerleştirilmeli","Saplanmış cisim çıkarılmamalı","Yiyecek veya içecek verilmemeli","Yaşam bulguları izlenmeli"],ans:0,exp:"Dışarı çıkan organlar geri yerleştirilmez, nemli bezle örtülür."},
+  {id:197,cat:"Yaralanmalar",q:"Ezilme yaralanması aşağıdakilerden hangisinde görülmez?",opts:["Trafik kazalarında","Yüksekten düşme vakalarında","Ağır darbe alan uzuvlarda","Kalp krizi durumunda"],ans:3,exp:"Kalp krizi durumunda ezilme yaralanması olmaz."},
+  {id:198,cat:"Yaralanmalar",q:'Aşağıdakilerden hangisi "uzun süreli sıkışma ve hareketsizlik durumunda kaslarda zararlı maddeler birikerek aşırı doku hasarı ve böbrek yetmezliği başta olmak üzere organ yetmezliklerine neden olabilen yaralanma" türüdür?',opts:["Ezilme yaralanmaları","Kesici yaralanmalar","Delici yaralanmalar","Açık göğüs yaralanmaları"],ans:0,exp:"Tanım ezilme (crush) yaralanmasının tanımıdır."},
+  {id:199,cat:"Yaralanmalar",q:"Yukarıda verilen belirtiler hangi durumda görülür? (I. Vücutta ve uzuvlarda ezilme şeklinde yaralar, II. Uykuya meyil, III. Bilinç değişiklikleri, IV. İdrar miktarında azalma, V. İç kanama bulguları)",opts:["Delici göğüs yaralanması","Delici karın yaralanması","Ezilme yaralanması","Omurga yaralanması"],ans:2,exp:"Belirtiler ezilme yaralanmasına aittir."},
+  {id:200,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi ezilme yaralanmasında yapılması gereken ilk yardım uygulaması değildir?",opts:["Hasta/yaralı kesinlikle ezilmeyi oluşturan kuvvetten uzaklaştırılmamalı","Dış kanama varsa doğrudan bası ile durdurulmalı","Yaralanan uzuvlar hareket ettirmemeli","Hasta/yaralı sıcak tutulmalı"],ans:0,exp:"Hasta mümkünse ezilme kaynağından uzaklaştırılmalıdır."},
+  {id:201,cat:"Yaralanmalar",q:"Aşağıdakilerden hangisi diş kopmalarında uygulanacak ilk yardım yöntemidir?",opts:["Kopan diş yerine yerleştirmeye çalışılır.","Kopan diş sabunlu su ile yıkanır.","Kopan diş kişinin kendi tükürüğü içinde sağlık kuruluşuna götürülür.","Yaralı mümkün olduğunca hareket ettirilmeden bekletilir."],ans:2,exp:"Kopan diş kişinin kendi tükürüğünde veya sütte saklanarak sağlık kuruluşuna götürülür."},
+
+  // BOĞULMA (202-209)
+  {id:202,cat:"Boğulma",q:"Aşağıdakilerden hangisi su veya sıvıya dalma/batma nedeniyle solunum bozukluğu yaşanması sonucu oluşan durumdur?",opts:["Boğulma","Koma","Yaralanma","Bayılma"],ans:0,exp:"Tanım boğulmanın tanımıdır."},
+  {id:203,cat:"Boğulma",q:"Aşağıdakilerden hangisi yetişkinlerde boğulma nedenlerinden değildir?",opts:["Kas krampları","Sara nöbeti","Yüzme tekniğini iyi bilme","Aşırı harekete bağlı yorulma"],ans:2,exp:"Yüzme tekniğini iyi bilmek boğulma nedeni değil, koruyucu faktördür."},
+  {id:204,cat:"Boğulma",q:"Aşağıdakilerden hangisi boğulma için bir risk faktörüdür?",opts:["14 yaşından büyük olma","Kişide önceden var olan nörolojik hastalıklar","Riskli davranışlardan uzak durma","Güvenlik önlemlerinin alınması"],ans:1,exp:"Nörolojik hastalıklar boğulma risk faktörüdür."},
+  {id:205,cat:"Boğulma",q:"Yukarıdakilerden hangileri boğulma belirtisidir? (I. Gürültülü, hızlı ve derin nefes alıp verme, II. Sıcak ve pembe cilt, III. Ağız ve burundan köpük gelmesi, IV. Soluk alıp vermede güçlük, V. Bilinç durumunda değişiklik, VI. Nabzın hızlanması)",opts:["I-III-IV-V","I-II-III-VI","II-III-V-VI","I-IV-V-VI"],ans:0,exp:"Sıcak pembe cilt ve nabız hızlanması boğulma belirtisi değildir."},
+  {id:206,cat:"Boğulma",q:"Aşağıdakilerden hangisi boğulma belirtilerinden değildir?",opts:["Ağız ve burundan köpük gelmesi","Bilinç durumunda değişiklik","Soluk alıp vermede güçlük","Sorulan sorulara sesli yanıt verme"],ans:3,exp:"Sesli yanıt verebilme normal bilinç durumunu gösterir."},
+  {id:207,cat:"Boğulma",q:"Boğulan kişinin sudan çıkarılması sırasında aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Kişi sudan hızlı ve güvenli bir şekilde çıkarılır.","Kurtarma işlemi mutlaka suya girilerek yapılır.","Suya girilirse baş asla suya batırılmaz.","Yaralanma varsa omurga korunur."],ans:1,exp:"Suya girmeden uzatılabilecek araçlarla kurtarma önceliklidir."},
+  {id:208,cat:"Boğulma",q:"Boğulan kişiye sudan çıkarıldıktan sonra yapılacak ilk yardım uygulaması ile ilgili aşağıda verilenlerden hangisi doğru değildir?",opts:["Eğitim alınmışsa suyun içindeyken solunum desteği verilir.","Kişiyi sıcak tutmak için üzeri örtülür.","Kişinin bilinci kapalı nefes alıyorsa yarı oturur pozisyon verilir.","Kişi nefes almıyorsa temel yaşam desteğine başlanır."],ans:2,exp:"Bilinci kapalı nefes alan kişiye yarı oturur değil derlenme pozisyonu verilir."},
+  {id:209,cat:"Boğulma",q:"Suda boğulmalarda yapılacak ilk yardımla ilgili aşağıdakilerden hangisi yanlıştır?",opts:["Hasta/yaralı sudan çıkarılır.","Hasta/yaralı sırtüstü yatırılıp karnına bastırılarak yuttuğu sular çıkarılmaya çalışılır.","Solunum değerlendirilir.","Solunum yoksa temel yaşam desteği uygulanır."],ans:1,exp:"Karna basarak su çıkarmaya çalışmak yanlıştır."},
+
+  // KIRIK, ÇIKIK, ZORLANMA VE BURKULMA (210-233)
+  {id:210,cat:"Kırık ve Burkulma",q:'"Kemik bütünlüğünün bozulmasına" ne isim verir?',opts:["Çıkık","Burkulma","Kırık","Çökme"],ans:2,exp:"Kemik bütünlüğünün bozulması kırıktır."},
+  {id:211,cat:"Kırık ve Burkulma",q:'"Kırıklarda, kırık yerini tespit etmek için kullanılan malzemeye" ne ad verilir?',opts:["Atel","Bandaj","Turnike","Sargı"],ans:0,exp:"Atel, kırık bölgesini sabitlemek için kullanılan malzemedir."},
+  {id:212,cat:"Kırık ve Burkulma",q:"Kırık tipleri aşağıdakilerden hangisinde doğru olarak verilmiştir?",opts:["Uzun kırık - Kısa kırık","Kapalı kırık - Açık kırık","Kalın kırık - İnce kırık","Kirli kırık - Temiz kırık"],ans:1,exp:"Kırıklar kapalı ve açık kırık olarak sınıflandırılır."},
+  {id:213,cat:"Kırık ve Burkulma",q:"Kırık kemik uçlarının cilt yüzeyinden gözle görebildiği kırık çeşidi aşağıdakilerden hangisidir?",opts:["Açık kırık","Kapalı kırık","Basit kırık","Karmaşık kırık"],ans:0,exp:"Kemik uçları ciltten dışarı çıkmışsa açık kırıktır."},
+  {id:214,cat:"Kırık ve Burkulma",q:"Açık kırıkta aşağıdakilerden hangisi görülmez?",opts:["Cilt bütünlüğü bozulmuştur.","Kanama vardır.","Kırık kemik uçları görülür.","Ağrı vardır."],ans:3,exp:"Cevap anahtarına göre D doğrudur."},
+  {id:215,cat:"Kırık ve Burkulma",q:"Verilen belirtiler aşağıdaki durumlardan hangisinde ortaya çıkabilir? (I. Ağrı, II. Şekil bozukluğu, III. Hareket ettirememe, IV. Şişme)",opts:["Kırıklarda","Kanamalarda","Sıcak çarpmalarında","Epilepsi krizlerinde"],ans:0,exp:"Ağrı, şekil bozukluğu, hareket edememe ve şişme kırık belirtileridir."},
+  {id:216,cat:"Kırık ve Burkulma",q:"Aşağıdakilerden hangisi kırık belirtilerinden değildir?",opts:["Kırık yerinde ağrı olmaması","Kırık yerinde hassasiyet","Hareketlerde zorlanma","Kırık yerinde şekil bozukluğu"],ans:0,exp:"Kırık yerinde ağrı olmaz demek yanlıştır, kırık bölgesinde ağrı olur."},
+  {id:217,cat:"Kırık ve Burkulma",q:"Kırıklarda uygulanan ilk yardımla ilgili aşağıdakilerden hangisi doğrudur?",opts:["Kırık bölgesinde bir şekil bozukluğu varsa kemik düzeltilmelidir.","Kemiğin kırılıp kırılmadığından şüphe ediliyorsa kırık kabul edilmelidir.","Kırık olan bölgeye sıcak uygulama yapılmalıdır.","Kırık bölgesindeki takılar çıkarılmadan bırakılır."],ans:1,exp:"Şüphe varsa kırık kabul edilir, bu temel ilk yardım prensibidir."},
+  {id:218,cat:"Kırık ve Burkulma",q:"Kırıklarda ilk yardım ile ilgili aşağıdakilerden hangisinin yapılması yanlıştır?",opts:["Yaralanma yerinde hareket önlenmeli","Su içirilmeli","Kırık kemiğe zarar vermeden kanama üzerine baskı uygulanmalı","Atel ile hareketsiz hale getirilmeli"],ans:1,exp:"Kırık hastasına su içirilmez, ameliyat gerekebilir."},
+  {id:219,cat:"Kırık ve Burkulma",q:"Kırıklarda ilk yardım uygulaması ile ilgili aşağıdakilerden hangisinin yapılması yanlıştır?",opts:["112 acil yardım ekibi gelinceye kadar yaralı sürekli kontrol edilir.","Kırık olan bölge sabitlenmeden önce yaralı hareket ettirilerek yeri değiştirilmeli","Şiddetli bir kanama varsa kemiğe zarar vermeden kanamanın üzerine bastırılmalı","Soğukluk, morarma ve uyuşma görülürse bandajlar hafifçe gevşetilmeli"],ans:1,exp:"Kırık sabitlenmeden hasta hareket ettirilmez."},
+  {id:220,cat:"Kırık ve Burkulma",q:"Kırık bölgenin tespitinde dikkat edilmesi gereken hususlarla ilgili aşağıdakilerden hangisi doğrudur?",opts:["Kırık bölgenin düzeltilmesi","Açık kırık varsa yaranın temiz suyla yıkanması","Kırık bölgenin atel ile hareketsiz hale getirilmesi","Yaralının kırılan bölgesine tespit yapılmadan hastaneye götürülmesi"],ans:2,exp:"Kırık bölge atel ile sabitlenerek hareketsiz hale getirilir."},
+  {id:221,cat:"Kırık ve Burkulma",q:'"Eklemi oluşturan kemiklerin yer değiştirmesi nedeni ile eklem yüzeylerinin artık birbirleri ile temas etmeyecek şekilde tamamen bozulmasına" ne denir?',opts:["Kırık","Çıkık","Burkulma","Çatlama"],ans:1,exp:"Tanım çıkığın tanımıdır."},
+  {id:222,cat:"Kırık ve Burkulma",q:"Aşağıdakilerden hangisi çıkık belirtilerinden değildir?",opts:["Şişlik","Ağrı","Hareket ettirmede zorluk","Eklem şeklinin düzgün olması"],ans:3,exp:"Çıkıkta eklem şekli bozulur, düzgün olmaz."},
+  {id:223,cat:"Kırık ve Burkulma",q:"Çıkık olan hastada/yaralıda ilk yardım olarak aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Eklem sabit pozisyonda tutulur.","Buz uygulaması yapılır.","Eklem yerine oturtulur.","112 acil yardım numarası aranır."],ans:2,exp:"Çıkık eklem yerine oturtulmaya çalışılmaz, bu tıbbi müdahaledir."},
+  {id:224,cat:"Kırık ve Burkulma",q:"Aşağıdakilerden hangisi çıkıkta buz uygulaması yapılırken dikkat edilecek hususlardan değildir?",opts:["Buz doğrudan yaralanma bölgesine uygulanır.","Buz yoksa soğuk su kullanılır.","Soğuk kompres yapılır.","Buz uygulamaya 20 dakikadan fazla devam edilmez."],ans:0,exp:"Buz doğrudan cilde uygulanmaz, bez arasına konularak uygulanır."},
+  {id:225,cat:"Kırık ve Burkulma",q:'"Kemikler arasında işlevsel bağlantıyı sağlayan birleşme yerine" ne ad verilir?',opts:["Kemik","Eklem","Kas","Kıkırdak"],ans:1,exp:"Eklem: Kemikleri birbirine bağlayan işlevsel birleşme yeridir."},
+  {id:226,cat:"Kırık ve Burkulma",q:'"Aşırı gerginlik ya da kullanımdan kaynaklanan kas liflerindeki yaralanmalara" ne ad verilir?',opts:["Zorlanma","Burkulma","Çıkık","Kırık"],ans:0,exp:"Kas liflerindeki yaralanma zorlanmadır (strain)."},
+  {id:227,cat:"Kırık ve Burkulma",q:"Aşağıdakilerden hangisi burkulma belirtilerinden değildir?",opts:["Morarma","Şişme","Açık yara","Hassasiyet"],ans:2,exp:"Burkulmada açık yara olmaz, eklem çevresinde şişme, morarma ve hassasiyet olur."},
+  {id:228,cat:"Kırık ve Burkulma",q:'"Bir eklemin bağları veya eklemi çevreleyen dokularında meydana gelen yaralanmalara" ne ad verilir?',opts:["Zorlanma","Burkulma","Çıkık","Kırık"],ans:1,exp:"Eklem bağlarının yaralanması burkulmadır (sprain)."},
+  {id:229,cat:"Kırık ve Burkulma",q:"Zorlanma ve burkulmalarda ilk yardım uygulaması ile ilgili aşağıdakilerden hangisi yanlıştır?",opts:["Buz uygulaması yapılır.","Turnike uygulaması yapılır.","Uygulamaya 20 dakikadan fazla devam edilmez.","Yaralanma yerine masaj yapılmaz."],ans:1,exp:"Zorlanma ve burkulmada turnike uygulanmaz."},
+  {id:230,cat:"Kırık ve Burkulma",q:"Köprücük kemiği yaralanmalarında aşağıdakilerden hangisinin yapılması yanlıştır?",opts:["Etkilenen taraftaki kol bir kol askısı ile desteklenir.","Yaralanma bölgesinin üzerine gelecek şekilde düğüm atılır.","Göğüs ve yapılan kol askı etrafına geniş katlanmış bir bandaj bağlanır.","Etkilenen taraftaki kol göğse sabitlenir."],ans:1,exp:"Düğüm yaralanma bölgesinin üzerine değil, karşı tarafa atılır."},
+  {id:231,cat:"Kırık ve Burkulma",q:"Dirsek yaralanmalarında aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Destek için havlu vb. yaralı dirsek çevresine yerleştirilmeli","Geniş kat bandajlar kullanarak kol sabitlenmeli","Bandaj düğümleri kırık bölgesinin üzerinde olacak şekilde bağlanmalı","Soğukluk, morarma ve uyuşma görülürse bandajlar hafifçe gevşetilmeli"],ans:2,exp:"Düğümler kırık bölgesinin üzerinde değil, karşı tarafta olmalıdır."},
+  {id:232,cat:"Kırık ve Burkulma",q:"Aşağıdakilerden hangisi kalça ve uyluk yaralanmalarında yapılacak ilk yardım uygulamalarından değildir?",opts:["Tespit işlemi sağlam olan taraftan yapılır.","Ayaklar birbirine bağlanır.","Kırık bölgeye bandaj uygulanmaz.","Yaralının bacaklarının arasına havlu gibi yumuşak dolgu malzemesi yerleştirilir."],ans:2,exp:"Kırık bölge bandajla sabitlenir, 'uygulanmaz' ifadesi yanlıştır."},
+  {id:233,cat:"Kırık ve Burkulma",q:"Ayak bileği yaralanmasında aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Ayak bileğinin bandaj ile sarılması","Buz uygulamasına en az 30 dakika devam edilmesi","Bandajın üzerinden soğuk kompres uygulanması","Ayakların yumuşak malzemeyle desteklenerek yukarıda tutulması"],ans:1,exp:"Buz uygulaması 20 dakikayı geçmemelidir, 30 dakika fazladır."},
+
+  // BÖCEK SOKMALARI VE HAYVAN ISIRIKLARI (234-249)
+  {id:234,cat:"Böcek Sokmaları",q:"Aşağıdakilerden hangisi hayvan ısırıklarında görülen belirtilerden değildir?",opts:["Isırık ve diş izleri","Cilt ve doku bütünlüğünün bozulmuş olması","Ağrı","Kızarıklık"],ans:3,exp:"Cevap anahtarına göre D seçeneği doğrudur."},
+  {id:235,cat:"Böcek Sokmaları",q:"Kedi köpek ısırıkları aşağıdaki durumlardan hangisine neden olmaz?",opts:["Tetanos","Kuduz","Doku yaralanması","Kırım Kongo Kanamalı Ateşi"],ans:3,exp:"Kırım Kongo Kanamalı Ateşi kene ısırığıyla bulaşır, kedi köpek ısırığıyla değil."},
+  {id:236,cat:"Böcek Sokmaları",q:"Hayvan ısırıkları ile ilgili aşağıdaki ilk yardım uygulamalarından hangisi yanlıştır?",opts:["Isırılan bölgeyi kuru bezle kapatmak","Isırılan bölgeyi 10-15 dakika sabun ve su ile yıkamak","Isırılan bölgeye turnike uygulamak","Isırılan kişiyi kuduz ve tetanos aşıları için yönlendirmek"],ans:2,exp:"Hayvan ısırığında turnike uygulanmaz."},
+  {id:237,cat:"Böcek Sokmaları",q:"Yılan ısırıklarında aşağıdakilerden hangisinin yapılması doğrudur?",opts:["Turnike uygulanmalı","Yara üzerine buz uygulanmalı","Yaraya emme kesme işlemi yapılmalı","Hasta/yaralı sağlık kuruluşuna mutlaka götürülmeli"],ans:3,exp:"Yılan ısırığında hasta mutlaka sağlık kuruluşuna götürülmelidir."},
+  {id:238,cat:"Böcek Sokmaları",q:"Yılan sokmasında ilk yardım olarak aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Isırılan bölge temiz bezle örtülür.","Isırılan bölgeye bandaj uygulanır.","Isırılan bölgeden takılar çıkarılır.","Isırılan kişiye hareket etmesi söylenir."],ans:3,exp:"Yılan ısırığında hareket ettirilmez, zehrin yayılmasını hızlandırır."},
+  {id:239,cat:"Böcek Sokmaları",q:"Aşağıdakilerden hangisi denizanası sokmasında görülen belirtilerden değildir?",opts:["Ağrı","Öksürük","Cilt döküntüleri","Kaşıntı"],ans:1,exp:"Öksürük denizanası sokmasının tipik belirtisi değildir."},
+  {id:240,cat:"Böcek Sokmaları",q:"Denizanası sokmalarında aşağıdaki ilk yardım uygulamalarından hangisinin yapılması doğru değildir?",opts:["Bölgeye ısı uygulaması yapılır.","Bölgeye tatlı su uygulaması yapılır.","Denizanası dokunuçları çıkartılır.","Bölge ovulmaz."],ans:1,exp:"Tatlı su uygulanmaz, tuzlu su veya sirke kullanılır."},
+  {id:241,cat:"Böcek Sokmaları",q:"Cilde tutunmuş halde görülen ve Kırım Kongo Kanamalı Ateş hastalığını bulaştırma riski taşıyan böcek hangisidir?",opts:["Yılan","Akrep","Kene","Örümcek"],ans:2,exp:"Kene KKKA hastalığını bulaştıran vektördür."},
+  {id:242,cat:"Böcek Sokmaları",q:"Kene ısırığında aşağıdakilerden hangisinin yapılması doğru değildir?",opts:["Keneye çıplak elle dokunulmamalı","Kenenin gövdesi ezilmemeli","Kesinlikle sağlık kuruluşuna gidilmemeli","Üzerine benzin gibi maddeler dökülmemeli"],ans:2,exp:"Kene ısırığında mutlaka sağlık kuruluşuna gidilmelidir."},
+  {id:243,cat:"Böcek Sokmaları",q:"Aşağıdakilerden hangisi örümcek sokmasında uygulanmaz?",opts:["Su ve sabunla yıkanır.","Soğuk uygulama yapılır.","Ovarak masaj yapılır.","Bandaj uygulanır."],ans:2,exp:"Sokma bölgesi ovulmaz ve masaj yapılmaz."},
+  {id:244,cat:"Böcek Sokmaları",q:"Aşağıdakilerden hangisi akrep sokmasında etkilenen bölgeye yapılan ilk yardım uygulamalarından değildir?",opts:["Sabunlu su ile yıkanır.","Kesilip emilir.","Soğuk uygulama yapılır.","Bandaj uygulanır."],ans:1,exp:"Akrep sokmasında kesilip emilmez."},
+  {id:245,cat:"Böcek Sokmaları",q:"Akrep ve yılan sokmalarında ilk yardım uygulamasında hangisi doğrudur?",opts:["Sokulan bölge hareket ettirilmemelidir.","Sokulan yer dikey olarak kesilerek emilir.","Sokulan bölgeye sıcak uygulama yapılır.","Isırılan bölge üzerine krem sürülür."],ans:0,exp:"Sokulan bölge hareket ettirilmemeli, sabit tutulmalıdır."},
+  {id:246,cat:"Böcek Sokmaları",q:"Aşağıdakilerden hangisi arı sokmalarında görülen belirtiler değildir?",opts:["Ağrı","Kızarıklık","Şişme","İshal"],ans:3,exp:"İshal arı sokması belirtisi değildir."},
+  {id:247,cat:"Böcek Sokmaları",q:"Arı sokması ile ilgili verilenlerden hangisi yanlıştır?",opts:["İğne en kısa zamanda çıkarılmalı","İğneyi çıkarmak için kredi kartı kullanılmalı","Sıcak uygulama yapılmalı","Bölge sabunlu suyla yıkanmalı"],ans:2,exp:"Sıcak değil soğuk uygulama yapılmalıdır."},
+  {id:248,cat:"Böcek Sokmaları",q:"Aşağıdakilerden hangisi arı sokmalarında 112'nin aranmasını gerektiren durumlardan değildir?",opts:["Kişide herhangi bir belirti görülmediğinde","Ağız içinden sokma durumunda","Alerji hikâyesi olanlarda","Nefes darlığı gibi ciddi alerji belirtisinde"],ans:0,exp:"Belirti yoksa 112 aramaya gerek yoktur."},
+  {id:249,cat:"Böcek Sokmaları",q:"Aşağıda hayvan ısırmaları ve böcek sokmalarıyla ilgili verilen bilgilerden hangisi doğrudur?",opts:["Köpek ısırıklarında yara 10-15 dakika süreyle sabun ve soğuk suyla yıkanır.","Arı ve akrep sokmalarında yaraya sıcak uygulama yapılır.","Deniz canlılarının sokmalarında yaraya soğuk uygulama yapılır.","Yılan sokmalarında yara bıçakla kesilerek zehir emilir ve tükürülür."],ans:0,exp:"Köpek ısırığında yara sabun ve suyla 10-15 dakika yıkanır."},
+
+  // ZEHİRLENMELER (250-267)
+  {id:250,cat:"Zehirlenmeler",q:'"Vücuda yabancı bir maddenin girmesi sonucu normal fonksiyonların bozulmasına" ne isim verilir?',opts:["Kanama","Kırık","Boğulma","Zehirlenme"],ans:3,exp:"Tanım zehirlenmenin tanımıdır."},
+  {id:251,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi solunum yoluyla zehirlenmeye neden olan etkenlerden değildir?",opts:["Soba ve tüp kaçakları","Zehirli mantarlar","Boyalar ve yapıştırıcılar","Temizlik ürünleri ve klor"],ans:1,exp:"Zehirli mantarlar sindirim yoluyla zehirlenmeye neden olur, solunum yoluyla değil."},
+  {id:252,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi sindirim yoluyla zehirlenme belirtilerindendir?",opts:["Nefes darlığı","Gri, mavi cilt","Bulantı, kusma","Kiraz kırmızısı tırnaklar"],ans:2,exp:"Bulantı ve kusma sindirim yoluyla zehirlenmenin belirtisidir."},
+  {id:253,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi solunum yoluyla zehirlenme belirtilerinden biridir?",opts:["Karın ağrısı","Döküntü","Gri, mavi cilt","Kaşıntı"],ans:2,exp:"Gri-mavi cilt (siyanoz) solunum yoluyla zehirlenme belirtisidir."},
+  {id:254,cat:"Zehirlenmeler",q:"Aşağıda zehirlenmeler ile ilgili verilen genel bilgilerden hangisi doğru değildir?",opts:["Sindirim yolu ile oluşan zehirlenmede bulantı ve kusma, karın ağrısı görülebilir.","Solunum yolu ile oluşan zehirlenmede nefes darlığı, morarma, solunum durması görülebilir.","Cilt emilimi ile oluşan zehirlenmede ciltte yanıklar, ağrı, şişme, döküntü, kızarıklık görülebilir.","Zehirlenme belirtileri zehirli maddenin türüne ve miktarına göre değişmez."],ans:3,exp:"Zehirlenme belirtileri maddenin türüne ve miktarına göre değişir."},
+  {id:255,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi zehirlenmelerde ilk yardımcının alması gereken güvenlik önlemlerinden değildir?",opts:["Eldiven, maske gibi güvenlik ekipmanları kullanılır.","İlk yardımcı ve zehirlenen kişiler ortamda uzun süre kalmamalıdır.","İlk yardımcı zehirle temas etmiş eşya ve vücut salgılarından kendini ve çevredekileri korur.","Zehirlenmiş hastaya müdahale edildikten sonra güvenlik önlemleri alınır."],ans:3,exp:"Güvenlik önlemleri müdahaleden önce alınır, sonra değil."},
+  {id:256,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi zehirlenmiş hasta/yaralıda yapılan ilk yardım uygulamaları arasında yer alır?",opts:["Ağız yoluyla meydana gelen zehirlenmelerde ayran içirilmelidir.","Solunum yoluyla meydana gelen zehirlenmelerde kişi yüzüstü pozisyona alınmalıdır.","Cilt emilimi ile meydana gelen zehirlenmelerde bulaşmış giysiler çıkarılarak bölge 20 dakika soğuk su ile yıkanmalıdır.","Göze sıçrayan madde ile zehirlenme gerçekleştiğinde göz yıkanmamalıdır."],ans:2,exp:"Cilt temasıyla zehirlenmede bulaşmış giysiler çıkarılır ve bölge su ile yıkanır."},
+  {id:257,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi zehirlenmelerde tedaviyi yönlendirebilecek bilgilerden değildir?",opts:["Zehirli maddenin türü","Zehirli maddenin hangi yolla alındığı","Hastanın herhangi bir ilaç, uyuşturucu madde veya alkol alıp almadığı","Zehirli maddenin kaç kişinin etkilendiği"],ans:3,exp:"Kaç kişinin etkilendiği tedaviyi yönlendirmez, bireysel bilgiler önemlidir."},
+  {id:258,cat:"Zehirlenmeler",q:"Zehirlenmiş hasta/yaralıda aşağıda verilen ilk yardım uygulamalarından hangisinin yapılması doğru değildir?",opts:["Zehirlenmeye neden olan madde hastadan uzaklaştırılır.","Zehirlenen kişi kusturulur.","Hasta temiz havaya çıkarılır.","Hastanın bilinci kontrol edilir."],ans:1,exp:"Zehirlenen kişi kusturulmaz, bazı maddeler kusturulunca daha fazla zarar verir."},
+  {id:259,cat:"Zehirlenmeler",q:"Aşağıda verilenlerden hangisi zehirlenmelerde yapılan ilk yardım uygulamaları arasında yer almaz?",opts:["Zehirlenme enjeksiyon yolu ile meydana gelmişse mümkünse iğne çıkarılır.","Zehirlenme göze sıçrayan bir madde ile gerçekleştiğinde göz 10 dakika boyunca yıkanır.","Zehirlenme sindirim yolu ile meydana gelmişse alınan ilacın bilinmesinin önemi yoktur.","Zehirlenme cilt emilimi yolu ile meydana gelmişse bulaşmış giysileri çıkarılır."],ans:2,exp:"Alınan ilacın bilinmesi çok önemlidir, önemi yoktur demek yanlıştır."},
+  {id:260,cat:"Zehirlenmeler",q:"Aşağıda verilenlerden hangisi ilaç zehirlenmelerinde yapılan ilk yardım uygulamaları arasında yer almaz?",opts:["Hastanın bilinci değerlendirilir.","Hastaya bol miktarda su içirilir.","Hastanın aldığı ilacın ne olduğu öğrenilir.","Ulusal Zehir Danışma Merkezi (114 UZEM) aranır."],ans:1,exp:"Zehirlenmede bol su içirilmez."},
+  {id:261,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi mantar zehirlenmesi olan hasta/yaralıda yapılan ilk yardım uygulamalarından değildir?",opts:["Bilinci değerlendirilir.","Bilinci açıksa rahat pozisyon verilir.","Yoğurt yedirilir.","Kesinlikle kusturulmamalıdır."],ans:2,exp:"Mantar zehirlenmesinde yoğurt yedirilmez, ağızdan hiçbir şey verilmez."},
+  {id:262,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi alkol zehirlenmesinde görülen belirtilerden değildir?",opts:["Kızarık ve nemli yüz","Vücut sıcaklığında düşme","Derin ve gürültülü solunum","Grip belirtileri"],ans:3,exp:"Grip belirtileri alkol zehirlenmesinin belirtisi değildir."},
+  {id:263,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi alkol zehirlenmesinde yapılan ilk yardım uygulamaları arasında yer almaz?",opts:["Kusma veya bilinç kaybı gibi durumlar varsa derlenme pozisyonu verilir.","Hastanın üzerindeki kıyafetler incelenir.","Yaşamsal bulguları takip edilir.","112 acil yardım numarası aranmalı"],ans:1,exp:"Kıyafetleri incelemek ilk yardım uygulaması değildir."},
+  {id:264,cat:"Zehirlenmeler",q:"Zehirlenmiş olan hastanın tedavisini yönlendirmek için hasta veya yakınlarından alınması gereken bilgiler aşağıdakilerden hangisinde doğru verilmiştir? (I. Zehirli maddenin türü, II. Zehirli maddenin hangi yolla alındığı, III. Hastanın herhangi bir ilaç, uyuşturucu madde veya alkol alıp almadığı, IV. Mantar, deli bal, bitki vb. maddelerin tüketilip tüketilmediği, V. Ortamda zehirlenmeye sebep olacak bir maddenin olup olmadığı)",opts:["I-III-IV-V","I-II-IV-V","I-II-III-IV","I-II-III-IV-V"],ans:3,exp:"Tüm maddeler tedaviyi yönlendirmek için gerekli bilgilerdir."},
+  {id:265,cat:"Zehirlenmeler",q:'"Aşırı yorgunluk, baş ağrısı, grip belirtileri, baş dönmesi, karıncalanma, cilt ve tırnaklarda kısa süreli kiraz kırmızısı renk değişimi gibi belirtilerin yaşandığı zehirlenme" aşağıdakilerden hangisidir?',opts:["Şofben","Karbondioksit","Karbonmonoksit","Hidrokarbon"],ans:2,exp:"Karbonmonoksit zehirlenmesinin belirtileridir, kiraz kırmızısı cilt rengi tipiktir."},
+  {id:266,cat:"Zehirlenmeler",q:"Karbonmonoksit zehirlenmesi ile ilgili verilenlerden hangileri doğrudur? (I. Karbonmonoksit zehirlenmesinde grip belirtileri, baş ağrısı ve aşırı yorgunluk görülür, II. Hasta ortamdan uzaklaştırılır ve temiz bir alana götürülür, III. Hastanın üzerindeki kıyafetler gevşetilerek rahat nefes alması sağlanır, IV. Kapalı alana girmeden önce güvenlik önlemleri alınır, V. Karbonmonoksit genellikle derin çukurlarda, egzoz, gaz-kömür ısıtıcılarında bulunur.)",opts:["I ve II","III, IV, V","I, II, III, IV, V","I, IV, V"],ans:2,exp:"Tüm maddeler doğrudur."},
+  {id:267,cat:"Zehirlenmeler",q:"Aşağıdakilerden hangisi şofben zehirlenmelerinde yapılması gereken ilk yardım uygulamalardan değildir?",opts:["Kişi ortamdan uzaklaştırılır.","Hareket ettirilmez.","Hava yolu açıklığı ve solunumu kontrol edilir.","Küvete sokulur."],ans:3,exp:"Şofben zehirlenmesinde küvete sokulması anlamsız ve tehlikelidir."},
+
+  // YANIK, SOĞUK VE SICAK ACİLLER (268-285)
+  {id:268,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Yanığın ciddiyetini belirleyen faktörler hangisinde doğru verilmiştir? (I. Derinlik, II. Yaygınlık, III. Enfeksiyon riski, IV. Yaş, V. Solunum yoluyla görülen zarar)",opts:["I-II-III-IV-V","I-II-III-IV","II-III-IV-V","III-IV-V-I"],ans:0,exp:"Tüm faktörler yanığın ciddiyetini belirler."},
+  {id:269,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi termal yanıklarda ciddiyeti belirleyen faktörlerden değildir?",opts:["Küçük alanda oluşması","Enfeksiyon riski olması","Solunum yoluyla zarar görmesi","Önceden var olan hastalıklar"],ans:0,exp:"Küçük alanda oluşması ciddiyeti azaltan faktördür, artıran değil."},
+  {id:270,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Birinci derece yanıklarda derinin hangi tabakası etkilenir?",opts:["Orta","En üst","En alt ve orta","En üst ve orta"],ans:1,exp:"1. derece yanıkta sadece en üst tabaka (epidermis) etkilenir."},
+  {id:271,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıda 1. derece yanıklarla ilgili verilen bilgilerden hangisi doğru değildir?",opts:["Deride içi su dolu kabarcıklar oluşur.","Genellikle bir haftada iyileşir.","Deride kızarıklık ve ağrı görülür.","Güneş yanıkları örnektir."],ans:0,exp:"İçi su dolu kabarcıklar 2. derece yanıkta oluşur, 1. derecede değil."},
+  {id:272,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"3. derece yanıklar ile ilgili aşağıdakilerden hangisi doğru değildir?",opts:["Derinin sadece en üst tabakası etkilenir.","Kas, sinirler ve damarlar üzerinde etkisi görülür.","Ciltte beyaz ya da kahverengi renk değişimi görülebilir.","Sinirler zarar gördüğü için ağrı yoktur."],ans:0,exp:"3. derece yanıkta tüm cilt tabakaları ve altındaki dokular etkilenir, sadece üst tabaka değil."},
+  {id:273,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Termal yanıklarda hasta/yaralıya aşağıdaki ilk yardım uygulamalarından hangisinin yapılması doğru değildir?",opts:["İçi su dolu kabarcıklar patlatılmalı","Takılar çıkartılmalı","Yanık yüzeyi büyükse bölge soğuk su ile ıslatılan temiz bezle soğutulmalı","Yaşam belirtileri değerlendirilmeli"],ans:0,exp:"Su dolu kabarcıklar kesinlikle patlatılmamalıdır, enfeksiyon riski artar."},
+  {id:274,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Termal yanıklarda hasta/yaralıya aşağıdaki ilk yardım uygulamalarından hangisi yapılmalıdır?",opts:["Yanan bölgeye yanık merhemi sürülmeli","Yanık bölgesi 20 dakika boyunca soğuk su altında tutulmalı","İçi su dolu kabarcıklar patlatılmalı","Giysi çıkarma işlemi soğutma öncesinde yapılmalı"],ans:1,exp:"Yanık bölgesi 20 dakika soğuk su altında tutulmalıdır."},
+  {id:275,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi kimyasal yanık nedenidir?",opts:["Elektrik","Sürtünme","Donma","Asit madde"],ans:3,exp:"Asit madde kimyasal yanık nedenidir."},
+  {id:276,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi kimyasal yanıkta yapılan ilk yardım uygulamalarından değildir?",opts:["Kimyasal madde ile temas edilmediğinden emin olunmalı","Yanık toz kimyasal ile oluşmuşsa fırçalayarak temizlenmeli","Kimyasal madde bulaşmış olan giysiler veya takılar çıkarılmalı","Etkilenen alan basınçlı bandajla sıkıca sarılmalı"],ans:3,exp:"Basınçlı bandajla sıkıca sarılma kimyasal yanık için yanlıştır."},
+  {id:277,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Elektrik yanığı oluşan hasta/yaralıya aşağıdaki ilk yardım uygulamalarından hangisi yapılmalıdır?",opts:["Hareket etmesi sağlanmalı","Hasar gören bölgenin üzeri açık bırakılmalı","Yaralıya dokunmadan önce elektrik akımı kesilmeli","Su toplamış yerler patlatılmalı"],ans:2,exp:"Elektrik yanığında önce elektrik kesilmelidir."},
+  {id:278,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi donmanın başlangıç döneminde görülen belirtileri arasında yer almaz?",opts:["Etkilenen bölgede iğnelenme, zonklama veya ağrı","Ciltte soğukluk, solukluk, uyuşma ve beyazlaşma","Karıncalanma hissi","Ciltte içi su dolu kabarcıklar"],ans:3,exp:"Su dolu kabarcıklar donmanın ileri evresinde görülür, başlangıçta değil."},
+  {id:279,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi donmalarda yapılacak ilk yardım uygulamaları arasında yer almaz?",opts:["Kişi daha sıcak ve kapalı ortama alınır.","Bilinci açıksa ılık içecekler verilir.","Eldiven, yüzük ve çizme yavaşça çıkarılır.","Etkilenen bölge ovulur."],ans:3,exp:"Donmuş bölge ovulmaz, doku hasarı artar."},
+  {id:280,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi hipotermi belirtilerinden değildir?",opts:["Titreme","Hızlı solunum","Uykuya meyil","Uyuşukluk"],ans:1,exp:"Hipotermide solunum yavaşlar, hızlanmaz."},
+  {id:281,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi hipotermi gelişen hasta/yaralıda yapılması gereken ilk yardım uygulaması değildir?",opts:["Islak giysileri yavaşça çıkarılır.","Doğrudan ısı uygulanır.","Soğuk zemin ile olan teması kesilir.","Yavaşça ılık ve tatlı içecekler verilir."],ans:1,exp:"Doğrudan ısı uygulanmaz, yavaşça ısıtılır."},
+  {id:282,cat:"Yanık ve Sıcak/Soğuk Aciller",q:'"Kişinin yüksek sıcaklıklara uzun süre maruz kalması, yetersiz veya dengesiz sıvı almasına bağlı olarak ortaya çıkabilen hafif seyirli duruma" ne denir?',opts:["Sıcak yorgunluğu","Sıcak çarpması","Hipotermi","Yanık"],ans:0,exp:"Tanım sıcak yorgunluğunun tanımıdır."},
+  {id:283,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi sıcak yorgunluğunda görülen belirtilerden değildir?",opts:["Baş dönmesi","İdrar miktarında artma","Yorgunluk","Kas krampları"],ans:1,exp:"Sıcak yorgunluğunda idrar miktarı azalır, artmaz."},
+  {id:284,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Aşağıdakilerden hangisi sıcak çarpmasında görülen belirtilerden değildir?",opts:["Görme bozukluğu","Nöbet","Koma","Yutma güçlüğü"],ans:3,exp:"Yutma güçlüğü sıcak çarpmasının tipik belirtisi değildir."},
+  {id:285,cat:"Yanık ve Sıcak/Soğuk Aciller",q:"Sıcak çarpmasından korunmak için alınması gereken önlemler ile ilgili aşağıdakilerden hangisi doğru değildir?",opts:["Direk güneş ışığında kalınmamalı","Koyu renkli ve kalın giysiler giyilmeli","Bol miktarda sıvı tüketilmeli","Kapalı mekânlar havalandırılmalı"],ans:1,exp:"Koyu renkli ve kalın giysiler ısıyı tutar, açık renkli ve ince giysiler tercih edilmelidir."},
+
+  // GÖZ, KULAK VE BURUNA YABANCI CİSİM KAÇMASI (286-294)
+  {id:286,cat:"Yabancı Cisim",q:"Sıcak çarpmalarında bilinci açık olan hasta/yaralıya aşağıdaki ilk yardım uygulamalarından hangisinin yapılması doğru değildir?",opts:["Bilincin kontrol edilmesi","Bol su içirilmesi","Serin ve havadar bir yere alınması","Derlenme pozisyonu verilmesi"],ans:3,exp:"Bilinci açık olana derlenme pozisyonu verilmez, oturur pozisyonda tutulur."},
+  {id:287,cat:"Yabancı Cisim",q:"Aşağıdakilerden hangisi göze yabancı cisim kaçmasında ortaya çıkan belirtilerden değildir?",opts:["Gözde ağrı","Gözde sulanma","Net görme","Kızarıklık"],ans:2,exp:"Net görme belirti değildir; göze cisim kaçtığında bulanık görme olur."},
+  {id:288,cat:"Yabancı Cisim",q:"Göze toz gibi küçük bir yabancı cisim kaçmasında ilk yardım nasıl olmalıdır?",opts:["Temiz ve yumuşak bir bezle çıkartılmaya çalışılır.","Göz ovularak çıkartılmaya çalışılır.","Çıkarana kadar uğraşılır.","Kuru bir bezle çıkarılmaya çalışılır."],ans:0,exp:"Temiz ve yumuşak bezle çıkartılır, ovalanmaz."},
+  {id:289,cat:"Yabancı Cisim",q:"Aşağıdakilerden hangisi göze toz gibi yabancı cisim kaçmasında yapılacak ilk yardım uygulamalarından değildir?",opts:["Ellerin temiz olduğundan emin olunur.","Kişiye ayakta müdahale edilir.","Kişi gözlerini ovalamaması konusunda uyarılır.","Göz oda sıcaklığında temiz su ile yıkanır."],ans:1,exp:"Kişi oturur pozisyonda olmalıdır, ayakta değil."},
+  {id:290,cat:"Yabancı Cisim",q:"Göze yabancı bir cisim yapışmış veya gömülüyse ilk yardım uygulaması nasıl olmalıdır?",opts:["Hastaya şok pozisyonu verilmelidir.","Göz ovularak çıkarılmaya çalışılır.","Çıkarana kadar uğraşılır.","Göze dokunulmaz, tıbbi yardım istenir."],ans:3,exp:"Gömülü cisim çıkarılmaya çalışılmaz, tıbbi yardım istenir."},
+  {id:291,cat:"Yabancı Cisim",q:"Kulağa yabancı bir cisim kaçtığında aşağıdaki ilk yardım uygulamalarından hangisinin yapılması doğrudur?",opts:["Görünmese de cismin çıkarılması","Sivri bir cisim kullanılması","Kişinin sakinleştirilmesi","Düğme şeklinde pil varsa su dökülmesi"],ans:2,exp:"Kişi sakinleştirilir ve sağlık kuruluşuna yönlendirilir."},
+  {id:292,cat:"Yabancı Cisim",q:"Kulağa yabancı bir cisim kaçtığında aşağıdaki ilk yardım uygulamalarından hangisinin yapılması doğru değildir?",opts:["Cismi alabileceğinizden eminseniz cisim çıkarılmalı","Cismin nasıl çıkarılacağı bilinmiyorsa çıkarmaya çalışılmamalı","Cisim çıkarılamıyorsa sağlık kuruluşuna mutlaka yönlendirilmeli","Cisim cımbızla çıkarılmalı"],ans:3,exp:"Cımbızla çıkarmak cismi daha derine itebilir."},
+  {id:293,cat:"Yabancı Cisim",q:"Buruna yabancı bir cisim kaçtığında aşağıdaki ilk yardım uygulamalarından hangisinin yapılması doğrudur?",opts:["Solunum sıkıntısı varsa ağızdan sakin bir şekilde nefes alması söylenir.","Yabancı cisim çıkarılmaya çalışılır.","Cismin çıkarılmasında cımbız kullanılır.","Cismin çıkarılmasında şiş veya tığ kullanılır."],ans:0,exp:"Solunum sıkıntısı varsa ağızdan nefes alması söylenir, cisim çıkarılmaya çalışılmaz."},
+  {id:294,cat:"Yabancı Cisim",q:"Yabancı cisim yutulmasında ilk yardım uygulamalarından hangisinin yapılması doğrudur?",opts:["Ne yuttuğu öğrenilir.","Kusmasına izin verilir.","Düğme şeklinde pil yutulmuşsa doğal yolla çıkması beklenir.","Ağrılı dışkılama varsa geçmesi beklenir."],ans:0,exp:"Önce ne yutulduğu öğrenilir, buna göre müdahale planlanır."}
+];
+
+// Answer key from the last page
+const answerKey = {
+1:"D",2:"B",3:"C",4:"A",5:"B",6:"B",7:"A",8:"D",9:"A",10:"C",
+11:"B",12:"A",13:"D",14:"D",15:"C",16:"D",17:"B",18:"C",19:"D",20:"A",
+21:"D",22:"D",23:"D",24:"C",25:"D",26:"C",27:"B",28:"D",29:"C",30:"D",
+31:"B",32:"A",33:"B",34:"C",35:"C",36:"C",37:"A",38:"B",39:"B",40:"D",
+41:"B",42:"D",43:"D",44:"A",45:"D",46:"A",47:"B",48:"A",49:"A",50:"A",
+51:"D",52:"D",53:"A",54:"D",55:"A",56:"C",57:"C",58:"A",59:"C",60:"D",
+61:"B",62:"D",63:"C",64:"D",65:"A",66:"D",67:"D",68:"C",69:"D",70:"A",
+71:"B",72:"A",73:"A",74:"B",75:"A",76:"A",77:"D",78:"C",79:"B",80:"D",
+81:"C",82:"B",83:"D",84:"C",85:"A",86:"C",87:"C",88:"D",89:"A",90:"C",
+91:"D",92:"C",93:"D",94:"B",95:"C",96:"B",97:"A",98:"A",99:"A",100:"A",
+101:"C",102:"B",103:"D",104:"C",105:"A",106:"B",107:"D",108:"A",109:"A",110:"D",
+111:"C",112:"D",113:"D",114:"B",115:"D",116:"C",117:"A",118:"D",119:"D",120:"A",
+121:"C",122:"A",123:"D",124:"C",125:"B",126:"A",127:"D",128:"B",129:"D",130:"C",
+131:"D",132:"C",133:"C",134:"D",135:"A",136:"C",137:"A",138:"A",139:"A",140:"B",
+141:"A",142:"C",143:"B",144:"A",145:"D",146:"A",147:"D",148:"D",149:"C",150:"B",
+151:"B",152:"B",153:"D",154:"C",155:"B",156:"A",157:"D",158:"D",159:"A",160:"C",
+161:"D",162:"D",163:"A",164:"B",165:"C",166:"A",167:"D",168:"A",169:"A",170:"C",
+171:"C",172:"A",173:"B",174:"C",175:"A",176:"A",177:"D",178:"A",179:"B",180:"D",
+181:"B",182:"B",183:"C",184:"A",185:"A",186:"A",187:"B",188:"A",189:"D",190:"D",
+191:"B",192:"B",193:"A",194:"C",195:"D",196:"A",197:"D",198:"A",199:"C",200:"A",
+201:"C",202:"A",203:"C",204:"B",205:"A",206:"D",207:"B",208:"C",209:"B",
+210:"C",211:"A",212:"B",213:"A",214:"D",215:"A",216:"A",217:"C",218:"B",219:"B",
+220:"C",221:"B",222:"D",223:"C",224:"A",225:"B",226:"A",227:"C",228:"B",229:"B",
+230:"B",231:"C",232:"C",233:"B",234:"D",235:"D",236:"C",237:"D",238:"D",239:"B",
+240:"B",241:"C",242:"C",243:"C",244:"B",245:"A",246:"D",247:"C",248:"A",249:"A",
+250:"D",251:"B",252:"C",253:"C",254:"D",255:"D",256:"C",257:"D",258:"B",259:"C",
+260:"B",261:"C",262:"D",263:"B",264:"D",265:"C",266:"C",267:"D",268:"A",269:"A",
+270:"B",271:"A",272:"A",273:"A",274:"B",275:"D",276:"D",277:"C",278:"D",279:"D",
+280:"B",281:"B",282:"A",283:"B",284:"D",285:"B",286:"D",287:"C",288:"A",289:"B",
+290:"D",291:"C",292:"D",293:"A",294:"A"
+};
+
+// Apply answer key corrections
+const letterToIndex = {"A":0,"B":1,"C":2,"D":3};
+allQuestions.forEach(q => {
+  if(answerKey[q.id]) q.ans = letterToIndex[answerKey[q.id]];
+});
+
+// ========== STATE ==========
+let currentPage = 1;
+const perPage = 10;
+let filteredQuestions = [...allQuestions];
+let answeredMap = {};
+let correctTotal = 0;
+let wrongTotal = 0;
+let isExamMode = false;
+let examQuestions = [];
+let examIndex = 0;
+let examAnswers = {};
+let examTimerInterval = null;
+let examTimeLeft = 1800;
+
+// ========== CATEGORIES ==========
+const categories = [...new Set(allQuestions.map(q => q.cat))];
+
+function renderCategories() {
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML = '<button class="cat-btn active" onclick="filterCategory(null, this)">Tümü</button>';
+  categories.forEach(c => {
+    const count = allQuestions.filter(q => q.cat === c).length;
+    grid.innerHTML += `<button class="cat-btn" onclick="filterCategory('${c}', this)">${c} (${count})</button>`;
+  });
+}
+
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filteredQuestions = cat ? allQuestions.filter(q => q.cat === cat) : [...allQuestions];
+  applySearch();
+  currentPage = 1;
+  renderQuestions();
+  renderPagination();
+}
+
+// ========== SEARCH ==========
+document.getElementById('searchInput').addEventListener('input', function() {
+  applySearch();
+  currentPage = 1;
+  renderQuestions();
+  renderPagination();
+});
+
+function applySearch() {
+  const term = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!term) return;
+  const activeCat = document.querySelector('.cat-btn.active')?.textContent;
+  let base = activeCat && !activeCat.startsWith('Tümü') ? allQuestions.filter(q => q.cat === activeCat.split(' (')[0]) : [...allQuestions];
+  filteredQuestions = base.filter(q => q.q.toLowerCase().includes(term) || q.opts.some(o => o.toLowerCase().includes(term)));
+}
+
+// ========== RENDER QUESTIONS ==========
+function renderQuestions() {
+  const list = document.getElementById('questionList');
+  const start = (currentPage - 1) * perPage;
+  const pageQuestions = filteredQuestions.slice(start, start + perPage);
+  
+  document.getElementById('totalQ').textContent = filteredQuestions.length;
+  
+  list.innerHTML = pageQuestions.map(q => {
+    const answered = answeredMap[q.id] !== undefined;
+    const letters = ['A','B','C','D'];
+    return `
+      <div class="q-card" id="qcard-${q.id}">
+        <div class="q-header">
+          <div class="q-num">${q.id}</div>
+          <div>
+            <div class="q-text">${q.q}</div>
+            <span class="q-category">${q.cat}</span>
+          </div>
+        </div>
+        <div class="options" id="opts-${q.id}">
+          ${q.opts.map((opt, i) => `
+            <button class="opt-btn ${answered ? 'disabled' : ''} ${answered && i === q.ans ? 'correct' : ''} ${answered && answeredMap[q.id] === i && i !== q.ans ? 'wrong' : ''}"
+              onclick="selectAnswer(${q.id}, ${i})" id="opt-${q.id}-${i}">
+              <span class="opt-letter">${letters[i]}</span>
+              <span class="opt-text">${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        ${answered ? `
+          <div class="explanation">
+            <div class="exp-title">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Açıklama
+            </div>
+            <p>Doğru Cevap: <strong>${letters[q.ans]}</strong> — ${q.exp}</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function selectAnswer(qId, optIndex) {
+  if (answeredMap[qId] !== undefined) return;
+  const q = allQuestions.find(x => x.id === qId);
+  answeredMap[qId] = optIndex;
+  if (optIndex === q.ans) correctTotal++; else wrongTotal++;
+  updateStats();
+  renderQuestions();
+  
+  // Scroll to explanation
+  setTimeout(() => {
+    const card = document.getElementById(`qcard-${qId}`);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+
+// ========== STATS ==========
+function updateStats() {
+  const total = correctTotal + wrongTotal;
+  document.getElementById('correctCount').textContent = correctTotal;
+  document.getElementById('wrongCount').textContent = wrongTotal;
+  document.getElementById('successRate').textContent = total > 0 ? Math.round(correctTotal / total * 100) + '%' : '0%';
+  document.getElementById('progressText').textContent = `${total} / ${filteredQuestions.length} cevaplandı`;
+  document.getElementById('progressFill').style.width = (total / allQuestions.length * 100) + '%';
+}
+
+// ========== PAGINATION ==========
+function renderPagination() {
+  const totalPages = Math.ceil(filteredQuestions.length / perPage);
+  const pag = document.getElementById('pagination');
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+  
+  let html = `<button onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>←</button>`;
+  
+  const maxVisible = 7;
+  let startP = Math.max(1, currentPage - 3);
+  let endP = Math.min(totalPages, startP + maxVisible - 1);
+  if (endP - startP < maxVisible - 1) startP = Math.max(1, endP - maxVisible + 1);
+  
+  if (startP > 1) html += `<button onclick="goPage(1)">1</button><button disabled>…</button>`;
+  for (let i = startP; i <= endP; i++) {
+    html += `<button onclick="goPage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+  }
+  if (endP < totalPages) html += `<button disabled>…</button><button onclick="goPage(${totalPages})">${totalPages}</button>`;
+  
+  html += `<button onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>→</button>`;
+  pag.innerHTML = html;
+}
+
+function goPage(p) {
+  const totalPages = Math.ceil(filteredQuestions.length / perPage);
+  if (p < 1 || p > totalPages) return;
+  currentPage = p;
+  renderQuestions();
+  renderPagination();
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+// ========== EXAM MODE ==========
+function toggleExamMode() {
+  isExamMode = !isExamMode;
+  const btn = document.getElementById('examModeBtn');
+  
+  if (isExamMode) {
+    btn.classList.add('active');
+    document.getElementById('practiceMode').classList.add('hidden');
+    document.getElementById('examMode').classList.add('active');
+    startExam();
+  } else {
+    btn.classList.remove('active');
+    document.getElementById('practiceMode').classList.remove('hidden');
+    document.getElementById('examMode').classList.remove('active');
+    stopExamTimer();
+  }
+}
+
+function startExam() {
+  // Pick 20 random questions
+  const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+  examQuestions = shuffled.slice(0, 20);
+  examIndex = 0;
+  examAnswers = {};
+  examTimeLeft = 1800;
+  
+  document.getElementById('examTotal').textContent = examQuestions.length;
+  renderExamQuestion();
+  renderExamDots();
+  startExamTimer();
+}
+
+function startExamTimer() {
+  stopExamTimer();
+  updateTimerDisplay();
+  examTimerInterval = setInterval(() => {
+    examTimeLeft--;
+    updateTimerDisplay();
+    if (examTimeLeft <= 0) {
+      stopExamTimer();
+      finishExam();
+    }
+  }, 1000);
+}
+
+function stopExamTimer() {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(examTimeLeft / 60);
+  const s = examTimeLeft % 60;
+  document.getElementById('examTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (examTimeLeft < 300) document.getElementById('examTimer').style.color = 'var(--error)';
+}
+
+function renderExamQuestion() {
+  const q = examQuestions[examIndex];
+  const letters = ['A','B','C','D'];
+  const selected = examAnswers[q.id];
+  
+  document.getElementById('examCurrent').textContent = examIndex + 1;
+  document.getElementById('examNextBtn').textContent = examIndex === examQuestions.length - 1 ? 'Sınavı Bitir ✓' : 'Sonraki →';
+  
+  document.getElementById('examQuestion').innerHTML = `
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">${examIndex + 1}</div>
+        <div>
+          <div class="q-text">${q.q}</div>
+          <span class="q-category">${q.cat}</span>
+        </div>
+      </div>
+      <div class="options">
+        ${q.opts.map((opt, i) => `
+          <button class="opt-btn ${selected === i ? 'correct' : ''}"
+            onclick="examSelect(${q.id}, ${i})" style="${selected === i ? 'border-color:var(--accent);background:rgba(99,102,241,.1)' : ''}">
+            <span class="opt-letter" style="${selected === i ? 'background:var(--accent);color:#fff' : ''}">${letters[i]}</span>
+            <span class="opt-text">${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function examSelect(qId, optIndex) {
+  examAnswers[qId] = optIndex;
+  renderExamQuestion();
+  renderExamDots();
+}
+
+function renderExamDots() {
+  const dots = document.getElementById('examDots');
+  dots.innerHTML = examQuestions.map((q, i) => {
+    let cls = '';
+    if (i === examIndex) cls = 'current';
+    else if (examAnswers[q.id] !== undefined) cls = 'answered';
+    return `<div class="q-dot ${cls}" onclick="examGoTo(${i})">${i + 1}</div>`;
+  }).join('');
+}
+
+function examGoTo(i) {
+  examIndex = i;
+  renderExamQuestion();
+  renderExamDots();
+}
+
+function examPrev() {
+  if (examIndex > 0) { examIndex--; renderExamQuestion(); renderExamDots(); }
+}
+
+function examNext() {
+  if (examIndex < examQuestions.length - 1) {
+    examIndex++;
+    renderExamQuestion();
+    renderExamDots();
+  } else {
+    finishExam();
+  }
+}
+
+function finishExam() {
+  stopExamTimer();
+  let correct = 0, wrong = 0;
+  examQuestions.forEach(q => {
+    if (examAnswers[q.id] !== undefined) {
+      if (examAnswers[q.id] === q.ans) correct++; else wrong++;
+    }
+  });
+  
+  const pct = Math.round(correct / examQuestions.length * 100);
+  document.getElementById('scoreCircle').style.setProperty('--score', pct);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  
+  if (pct >= 80) {
+    document.getElementById('resultTitle').textContent = '🎉 Tebrikler!';
+    document.getElementById('resultText').textContent = 'Harika bir performans gösterdiniz!';
+  } else if (pct >= 50) {
+    document.getElementById('resultTitle').textContent = '👍 İyi Çalışma!';
+    document.getElementById('resultText').textContent = 'Biraz daha çalışmayla mükemmel olacaksınız.';
+  } else {
+    document.getElementById('resultTitle').textContent = '📚 Çalışmaya Devam!';
+    document.getElementById('resultText').textContent = 'Konuları tekrar gözden geçirmenizi öneririz.';
+  }
+  
+  document.getElementById('resultsOverlay').classList.add('active');
+}
+
+function closeResults() {
+  document.getElementById('resultsOverlay').classList.remove('active');
+  toggleExamMode();
+}
+
+// ========== RESET ==========
+function resetAll() {
+  answeredMap = {};
+  correctTotal = 0;
+  wrongTotal = 0;
+  currentPage = 1;
+  filteredQuestions = [...allQuestions];
+  document.querySelectorAll('.cat-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+  document.getElementById('searchInput').value = '';
+  updateStats();
+  renderQuestions();
+  renderPagination();
+  showToast('Tüm cevaplar sıfırlandı', 'success');
+}
+
+// ========== TOAST ==========
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ========== INIT ==========
+renderCategories();
+renderQuestions();
+renderPagination();
+updateStats();
+</script>
+</body>
+</html>
